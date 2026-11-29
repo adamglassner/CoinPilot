@@ -80,7 +80,7 @@ void main() {
     final store = Store.memory()..loadSample();
     await tester.pumpWidget(CoinPilotApp(store: store));
     await tester.pumpAndSettle();
-    expect(find.textContaining(RegExp('Left to spend|Over budget')), findsOneWidget);
+    expect(find.textContaining(RegExp(r'^(Left to spend|Over budget) in ')), findsOneWidget);
 
     for (final name in ['Transactions', 'Budgets', 'More', 'Home']) {
       await tester.tap(tab(name));
@@ -223,7 +223,7 @@ void main() {
     final store = Store.memory()..loadSample();
     await tester.pumpWidget(CoinPilotApp(store: store));
     await tester.pumpAndSettle();
-    expect(find.textContaining(RegExp('Left to spend|Over budget')), findsOneWidget);
+    expect(find.textContaining(RegExp(r'^(Left to spend|Over budget) in ')), findsOneWidget);
     for (final page in ['Transactions', 'Budgets', 'Forecast', 'Accounts', 'Debts', 'Bills', 'Income', 'Goals', 'Receipts', 'Household', 'Reports', 'Taxes', 'Sync & Devices', 'Settings', 'Dashboard']) {
       await tester.tap(find.text(page).first);
       await tester.pumpAndSettle();
@@ -324,6 +324,9 @@ void main() {
     await tester.pumpAndSettle();
     final card = find.byKey(const Key('forecast-card'));
     await tester.scrollUntilVisible(card, 200, scrollable: find.byType(Scrollable).first);
+    // Keep it clear of the bottom bar (late in the month the alerts above push it down)
+    await Scrollable.ensureVisible(tester.element(card), alignment: 0.3);
+    await tester.pumpAndSettle();
     expect(find.descendant(of: card, matching: find.textContaining('Safe to spend')), findsOneWidget);
     await tester.tap(card);
     await tester.pumpAndSettle();
