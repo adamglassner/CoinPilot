@@ -8,10 +8,10 @@ import 'form.dart';
 import 'store.dart';
 
 /// Optional automatic backups, off until you turn them on: a backup .zip once a week, keeping the last few.
-/// On a computer they go to a folder you choose (a NAS or USB drive works); on Android, to WillowWallet's own folder
+/// On a computer they go to a folder you choose (a NAS or USB drive works); on Android, to LedgerHawk's own folder
 /// (Android/data/…/files/Backups), which a USB cable or file manager can reach.
 class AutoBackup {
-  static Future<String?> chooseFolder() => FilePicker.platform.getDirectoryPath(dialogTitle: 'Where should WillowWallet keep backups?');
+  static Future<String?> chooseFolder() => FilePicker.platform.getDirectoryPath(dialogTitle: 'Where should LedgerHawk keep backups?');
 
   static Future<Directory?> folder(Store store) async {
     if (isDesktop) return store.settings.backupFolder.isEmpty ? null : Directory(store.settings.backupFolder);
@@ -33,7 +33,7 @@ class AutoBackup {
       final file = File('${dir.path}/${Backup.suggestedName(today)}');
       await file.writeAsBytes(await Backup.create(store), flush: true);
       // Keep the newest few
-      final old = dir.listSync().whereType<File>().where((f) => f.path.split(Platform.pathSeparator).last.startsWith('WillowWallet backup ') && f.path.endsWith('.zip')).toList()
+      final old = dir.listSync().whereType<File>().where((f) => f.path.split(Platform.pathSeparator).last.startsWith('LedgerHawk backup ') && f.path.endsWith('.zip')).toList()
         ..sort((a, b) => b.path.compareTo(a.path));
       for (final f in old.skip(s.backupKeep.clamp(1, 52))) {
         await f.delete();

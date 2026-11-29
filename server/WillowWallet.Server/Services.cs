@@ -30,7 +30,7 @@ public static class Secrets
 /// <summary>Settings changed from the web panel (stored in the database).</summary>
 public sealed class SettingsStore(Db db)
 {
-    public string ServerName { get => Get("server_name") ?? "WillowWallet Server"; set => Set("server_name", value); }
+    public string ServerName { get => Get("server_name") ?? "LedgerHawk Server"; set => Set("server_name", value); }
     public bool OpenSignup { get => Get("open_signup") == "1"; set => Set("open_signup", value ? "1" : "0"); }
     /// <summary>0 = no limit.</summary>
     public int MaxUsers { get => int.TryParse(Get("max_users"), out int n) ? n : 0; set => Set("max_users", value.ToString()); }

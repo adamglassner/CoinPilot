@@ -1,7 +1,7 @@
-"""Builds WillowWallet's icon fonts from Microsoft's Fluent UI System Icons (MIT).
+"""Builds LedgerHawk's icon fonts from Microsoft's Fluent UI System Icons (MIT).
 
 Each icon is placed at the code point the app already uses (the old Segoe MDL2 codes), so the app only switches
-font families. Output: src/CoinPilot.Desktop/Assets/Fonts/WillowWalletIcons-{Regular,Filled}.ttf
+font families. Output: src/CoinPilot.Desktop/Assets/Fonts/LedgerHawkIcons-{Regular,Filled}.ttf
 
     python tools/make_icon_font.py <path to fluentui-system-icons/fonts>
 """
@@ -60,10 +60,10 @@ def build(src_dir, style, family):
             rec.string = family.replace(' ', '')
         elif rec.nameID in (2, 17):
             rec.string = 'Regular'
-    out = f'src/CoinPilot.Desktop/Assets/Fonts/WillowWalletIcons-{style}.ttf'
+    out = f'src/CoinPilot.Desktop/Assets/Fonts/LedgerHawkIcons-{style}.ttf'
     font.save(out)
     print(out, len(chosen), 'icons')
 
 src = sys.argv[1]
-build(src, 'Regular', 'WillowWallet Icons')
-build(src, 'Filled', 'WillowWallet Icons Filled')
+build(src, 'Regular', 'LedgerHawk Icons')
+build(src, 'Filled', 'LedgerHawk Icons Filled')

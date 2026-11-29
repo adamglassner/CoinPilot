@@ -30,7 +30,7 @@ class IncomeScreen extends StatelessWidget {
 
     return SubPage(
       title: 'Income',
-      subtitle: 'Same amount every time? It\'s added on payday. Changes each time? WillowWallet asks how much.',
+      subtitle: 'Same amount every time? It\'s added on payday. Changes each time? LedgerHawk asks how much.',
       fab: () => showIncomeSheet(context),
       fabLabel: 'Add income',
       children: [
@@ -384,7 +384,7 @@ class _IncomeSheetState extends State<IncomeSheet> {
           const SizedBox(height: 10),
           SwitchRow(
             title: 'Add it automatically on payday',
-            subtitle: 'Off: WillowWallet asks you to confirm each payday instead.',
+            subtitle: 'Off: LedgerHawk asks you to confirm each payday instead.',
             value: _s.autoAdd,
             onChanged: (v) => setState(() => _s.autoAdd = v),
           ),
@@ -519,7 +519,7 @@ class _PaydaySheetState extends State<PaydaySheet> {
           if (_came[i]) MoneyField(controller: _amounts[i], size: 24, autofocus: i == 0 && widget.due[i].varies, color: p.positive),
         ],
         const SizedBox(height: 12),
-        Text('Not here yet? Untick it and WillowWallet asks again next time.', style: TextStyle(fontSize: 13, color: p.muted)),
+        Text('Not here yet? Untick it and LedgerHawk asks again next time.', style: TextStyle(fontSize: 13, color: p.muted)),
       ],
     );
   }

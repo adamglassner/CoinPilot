@@ -7,7 +7,7 @@ namespace CoinPilot.Data;
 // payments and money set aside for goals and sinking funds. The result is a balance for every day up to the end of the
 // month (or 30, 60 or 90 days), with a likely range, the lowest point, and what moves the number most.
 //
-// WillowWallet for Android, Mac and Linux does exactly the same math (mobile/lib/forecast.dart); the self-test checks
+// LedgerHawk for Android, Mac and Linux does exactly the same math (mobile/lib/forecast.dart); the self-test checks
 // the same example as its tests (mobile/test/forecast_test.dart).
 
 /// <summary>Something that changes the balance on a day. Kind: income, bill, budget, other, debt, savings or whatif.</summary>

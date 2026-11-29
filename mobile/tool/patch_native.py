@@ -25,7 +25,7 @@ def write(p, s):
 def android():
     m = "android/app/src/main/AndroidManifest.xml"
     s = read(m)
-    s = s.replace('android:label="coinpilot"', 'android:label="WillowWallet"')
+    s = s.replace('android:label="coinpilot"', 'android:label="LedgerHawk"')
     perms = [
         "android.permission.INTERNET",  # sync; home servers are often plain http://192.168.x.x:8484
         "android.permission.REQUEST_INSTALL_PACKAGES",  # in-app updates
@@ -91,7 +91,7 @@ def home_widget_android():
     m = "android/app/src/main/AndroidManifest.xml"
     s = read(m)
     if "SpendWidget" not in s:
-        s = s.replace("</application>", """    <receiver android:name=".SpendWidget" android:exported="false" android:label="WillowWallet">
+        s = s.replace("</application>", """    <receiver android:name=".SpendWidget" android:exported="false" android:label="LedgerHawk">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
@@ -154,7 +154,7 @@ def home_widget_android():
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:maxLines="2"
-            android:text="Open WillowWallet to set up"
+            android:text="Open LedgerHawk to set up"
             android:textColor="#5DD39E"
             android:textSize="12.5sp" />
     </LinearLayout>
@@ -196,14 +196,14 @@ import android.widget.RemoteViews
 import es.antonborri.home_widget.HomeWidgetLaunchIntent
 import es.antonborri.home_widget.HomeWidgetProvider
 
-/** The home screen widget. WillowWallet saves the numbers (home_widget) whenever your data changes. */
+/** The home screen widget. LedgerHawk saves the numbers (home_widget) whenever your data changes. */
 class SpendWidget : HomeWidgetProvider() {{
     override fun onUpdate(context: Context, appWidgetManager: AppWidgetManager, appWidgetIds: IntArray, widgetData: SharedPreferences) {{
         appWidgetIds.forEach {{ id ->
             val views = RemoteViews(context.packageName, R.layout.spend_widget).apply {{
                 setTextViewText(R.id.widget_safe_label, widgetData.getString("safeLabel", "Safe to spend"))
                 setTextViewText(R.id.widget_safe, widgetData.getString("safe", "—"))
-                setTextViewText(R.id.widget_left, widgetData.getString("left", "Open WillowWallet to set up"))
+                setTextViewText(R.id.widget_left, widgetData.getString("left", "Open LedgerHawk to set up"))
                 setOnClickPendingIntent(R.id.widget_root, HomeWidgetLaunchIntent.getActivity(context, MainActivity::class.java, Uri.parse("willowwallet://open")))
                 setOnClickPendingIntent(R.id.widget_add, HomeWidgetLaunchIntent.getActivity(context, MainActivity::class.java, Uri.parse("willowwallet://add")))
             }}
@@ -232,7 +232,7 @@ def macos():
 """)
     p = "macos/Runner/Configs/AppInfo.xcconfig"
     s = read(p)
-    s = re.sub(r"PRODUCT_NAME = .*", "PRODUCT_NAME = WillowWallet", s)
+    s = re.sub(r"PRODUCT_NAME = .*", "PRODUCT_NAME = LedgerHawk", s)
     s = re.sub(r"PRODUCT_BUNDLE_IDENTIFIER = .*", "PRODUCT_BUNDLE_IDENTIFIER = com.bytehawkstudio.willowwallet", s)
     s = re.sub(r"PRODUCT_COPYRIGHT = .*", "PRODUCT_COPYRIGHT = © 2026 Bytehawk Studio", s)
     write(p, s)
@@ -243,26 +243,26 @@ def macos():
                       "    self.contentViewController = flutterViewController\n"
                       "    self.setContentSize(NSSize(width: 1280, height: 840))\n"
                       "    self.contentMinSize = NSSize(width: 980, height: 640)\n"
-                      "    self.title = \"WillowWallet\"\n"
+                      "    self.title = \"LedgerHawk\"\n"
                       "    self.center()\n", 1)
     write(p, s)
     p = "macos/Runner/Info.plist"
     s = read(p)
     if "NSFaceIDUsageDescription" not in s:
-        s = s.replace("<dict>", "<dict>\n\t<key>NSFaceIDUsageDescription</key>\n\t<string>Unlock WillowWallet with Touch ID.</string>", 1)
+        s = s.replace("<dict>", "<dict>\n\t<key>NSFaceIDUsageDescription</key>\n\t<string>Unlock LedgerHawk with Touch ID.</string>", 1)
     write(p, s)
 
 
 def linux():
     for p in glob.glob("linux/**/my_application.cc", recursive=True):
         s = read(p)
-        s = s.replace('"coinpilot"', '"WillowWallet"')
+        s = s.replace('"coinpilot"', '"LedgerHawk"')
         s = re.sub(r"gtk_window_set_default_size\(window, \d+, \d+\);", "gtk_window_set_default_size(window, 1280, 840);", s)
         write(p, s)
     p = "linux/CMakeLists.txt"
     s = read(p)
     s = re.sub(r'set\(APPLICATION_ID "[^"]*"\)', 'set(APPLICATION_ID "com.bytehawkstudio.willowwallet")', s)
-    s = re.sub(r'set\(BINARY_NAME "[^"]*"\)', 'set(BINARY_NAME "willowwallet")', s)
+    s = re.sub(r'set\(BINARY_NAME "[^"]*"\)', 'set(BINARY_NAME "ledgerhawk")', s)
     write(p, s)
 
 

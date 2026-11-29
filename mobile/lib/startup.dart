@@ -2,8 +2,8 @@ import 'dart:io';
 
 import 'form.dart';
 
-/// Mac and Linux: open WillowWallet when you sign in (so bill reminders arrive on time), like "Run in the background"
-/// in WillowWallet for Windows.
+/// Mac and Linux: open LedgerHawk when you sign in (so bill reminders arrive on time), like "Run in the background"
+/// in LedgerHawk for Windows.
 class StartAtLogin {
   static String get _home => Platform.environment['HOME'] ?? '';
 
@@ -19,6 +19,11 @@ class StartAtLogin {
         _ => false,
       };
 
+  /// Keeps the entry pointing at this copy (the app may have been renamed, moved or replaced by an update).
+  static Future<void> refresh() async {
+    if (isOn) await set(true);
+  }
+
   /// Turns it on or off. Returns null, or why it couldn't.
   static Future<String?> set(bool on) async {
     try {
@@ -31,8 +36,8 @@ class StartAtLogin {
       if (hostOs == HostOs.linux) {
         await f.writeAsString('[Desktop Entry]\n'
             'Type=Application\n'
-            'Name=WillowWallet\n'
-            'Comment=Bill reminders from WillowWallet\n'
+            'Name=LedgerHawk\n'
+            'Comment=Bill reminders from LedgerHawk\n'
             'Exec="$_program"\n'
             'X-GNOME-Autostart-enabled=true\n');
       } else {

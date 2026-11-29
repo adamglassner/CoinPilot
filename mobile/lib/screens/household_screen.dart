@@ -27,12 +27,12 @@ class _HouseholdScreenState extends State<HouseholdScreen> {
     if (!prefs.household) {
       return SubPage(
         title: 'Household',
-        subtitle: 'Share spending with a partner or roommate: each transaction says who paid, and WillowWallet works out who owes whom.',
+        subtitle: 'Share spending with a partner or roommate: each transaction says who paid, and LedgerHawk works out who owes whom.',
         children: [
           EmptyState(
             icon: Icons.people_outline_rounded,
             title: 'Set up your household',
-            text: 'Add the people who share expenses. You both sign in to the same WillowWallet account on your own devices, so everything stays in sync.',
+            text: 'Add the people who share expenses. You both sign in to the same LedgerHawk account on your own devices, so everything stays in sync.',
             actions: [
               SizedBox(width: double.infinity, child: FilledButton.icon(onPressed: () => showHouseholdSheet(context), icon: const Icon(Icons.group_add_outlined), label: const Text('Set up'))),
             ],

@@ -6,7 +6,7 @@ import 'money.dart';
 import 'records.dart';
 import 'store.dart';
 
-// The same money rules as WillowWallet for Windows (Data/Finance.cs, Income.cs, SubscriptionCuts.cs), in whole cents.
+// The same money rules as LedgerHawk for Windows (Data/Finance.cs, Income.cs, SubscriptionCuts.cs), in whole cents.
 
 bool _same(String a, String b) => a.toLowerCase() == b.toLowerCase();
 DateTime _addMonthsKeepDay(DateTime d, int months, int day) {

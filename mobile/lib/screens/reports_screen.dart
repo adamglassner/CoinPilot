@@ -389,7 +389,7 @@ class _YearReviewScreenState extends State<YearReviewScreen> {
           ]),
         ],
         const SizedBox(height: 12),
-        Text('${r.billsPaid} bill${r.billsPaid == 1 ? '' : 's'} marked paid in WillowWallet this year.',
+        Text('${r.billsPaid} bill${r.billsPaid == 1 ? '' : 's'} marked paid in LedgerHawk this year.',
             textAlign: TextAlign.center, style: TextStyle(fontSize: 13, color: p.muted)),
       ],
     );

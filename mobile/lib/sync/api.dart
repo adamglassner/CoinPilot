@@ -54,7 +54,7 @@ class ServerAccount {
   final List<Device> devices;
 }
 
-/// Talks to a WillowWallet Server's /api/v1 (server/PROTOCOL.md).
+/// Talks to a LedgerHawk Server's /api/v1 (server/PROTOCOL.md).
 class SyncApi {
   SyncApi(String url, {http.Client? client}) : base = normalizeUrl(url), _http = client ?? http.Client();
 
@@ -78,7 +78,7 @@ class SyncApi {
 
   Future<ServerInfo> info() async {
     final j = await _json('GET', 'api/v1/info');
-    return ServerInfo(j['name'] ?? 'WillowWallet Server', j['version'] ?? '', j['openSignup'] == true, j['syncing'] != false);
+    return ServerInfo(j['name'] ?? 'LedgerHawk Server', j['version'] ?? '', j['openSignup'] == true, j['syncing'] != false);
   }
 
   Future<Map<String, dynamic>> prelogin(String username) => _json('POST', 'api/v1/auth/prelogin', {'username': username});

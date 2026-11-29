@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Installs WillowWallet Server as a systemd service:  sudo ./install.sh
+# Installs LedgerHawk Server as a systemd service:  sudo ./install.sh
 # Program: /opt/willowwallet-server   Data: /var/lib/willowwallet-server   Port: 8484
 set -euo pipefail
 if [ "$(id -u)" -ne 0 ]; then echo "Run this with sudo: sudo ./install.sh"; exit 1; fi
@@ -19,7 +19,7 @@ systemctl enable --now willowwallet-server
 
 ip=$(hostname -I 2>/dev/null | awk '{print $1}')
 echo
-echo "WillowWallet Server is running."
+echo "LedgerHawk Server is running."
 echo "  Web panel:  http://${ip:-localhost}:8484"
 echo "  Status:     systemctl status willowwallet-server"
 echo "  Logs:       journalctl -u willowwallet-server -f"

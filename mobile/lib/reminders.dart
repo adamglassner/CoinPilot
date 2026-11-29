@@ -12,12 +12,12 @@ import 'money.dart';
 import 'records.dart';
 import 'store.dart';
 
-/// Bill reminders as notifications, using the same settings as WillowWallet for Windows (Settings → Reminders: on or
+/// Bill reminders as notifications, using the same settings as LedgerHawk for Windows (Settings → Reminders: on or
 /// off, and how many days before a due date; synced).
 ///
 /// - Android schedules them ahead (at 9 AM on the reminder day and on the due day), so they arrive even when the app
 ///   is closed, and asks about paydays whose amount changes.
-/// - Mac and Linux check when WillowWallet opens and every 30 minutes while it's open, like Windows, and show each
+/// - Mac and Linux check when LedgerHawk opens and every 30 minutes while it's open, like Windows, and show each
 ///   bill once a day.
 class Reminders {
   static final _n = FlutterLocalNotificationsPlugin();
@@ -33,7 +33,7 @@ class Reminders {
       const settings = InitializationSettings(
         android: AndroidInitializationSettings('@mipmap/ic_launcher'),
         macOS: DarwinInitializationSettings(requestAlertPermission: false, requestBadgePermission: false, requestSoundPermission: false),
-        linux: LinuxInitializationSettings(defaultActionName: 'Open WillowWallet'),
+        linux: LinuxInitializationSettings(defaultActionName: 'Open LedgerHawk'),
       );
       _ready = await _n.initialize(settings, onDidReceiveNotificationResponse: _tapped) ?? false;
     } catch (_) {
@@ -206,7 +206,7 @@ class Reminders {
       final due = dayOnly(b.nextDue);
       final early = due.subtract(Duration(days: p.reminderDays));
       if (p.reminderDays > 0) await at(early, '${b.name} is due ${p.reminderDays == 1 ? 'tomorrow' : 'in ${p.reminderDays} days'}', '${Money.format(b.amountCents)} due ${shortDate(due)}.');
-      await at(due, '${b.name} is due today', '${Money.format(b.amountCents)}. Open WillowWallet to mark it paid.');
+      await at(due, '${b.name} is due today', '${Money.format(b.amountCents)}. Open LedgerHawk to mark it paid.');
     }
     // Overdue or due now: today at 9 (or soon, if that's passed)
     final now9 = DateTime(now.year, now.month, now.day, 9);
@@ -233,7 +233,7 @@ class Reminders {
     final asking = store.askingPaydays(today).where((s) => !shown.contains('income:${s.id}:${isoDay(today)}')).toList();
     if (fresh.isNotEmpty) await _n.show(1, titleFor(fresh, today), bodyFor(fresh, today), _details);
     if (asking.isNotEmpty) {
-      await _n.show(2, asking.length == 1 ? 'Payday: ${asking.first.name}' : '${asking.length} paydays', 'Open WillowWallet to enter how much came in.', _details);
+      await _n.show(2, asking.length == 1 ? 'Payday: ${asking.first.name}' : '${asking.length} paydays', 'Open LedgerHawk to enter how much came in.', _details);
     }
     if (fresh.isEmpty && asking.isEmpty) return;
     store.updateSettings((s) {

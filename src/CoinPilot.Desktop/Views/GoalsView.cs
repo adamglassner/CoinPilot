@@ -35,7 +35,7 @@ public sealed class GoalsView : DataPage
         if (goals.Count == 0 && funds.Count == 0)
         {
             Add(PageKit.Card(Ui.EmptyState("\uE7C1", "No goals yet",
-                "Create a goal like an emergency fund, a vacation or a down payment. Add a target date and WillowWallet works out what to save each month.",
+                "Create a goal like an emergency fund, a vacation or a down payment. Add a target date and LedgerHawk works out what to save each month.",
                 "New goal", (_, _) => GoalDialog.Edit(null))));
         }
         else if (goals.Count > 0)

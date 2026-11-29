@@ -14,7 +14,7 @@ import 'money.dart';
 import 'records.dart';
 import 'sample.dart';
 
-/// Everything WillowWallet keeps, saved as one JSON file in the app's private folder on the phone
+/// Everything LedgerHawk keeps, saved as one JSON file in the app's private folder on the phone
 /// (receipts and tax documents are files next to it).
 class Store extends ChangeNotifier {
   Store._(this._file, this.filesDir);

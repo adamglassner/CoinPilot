@@ -7,7 +7,7 @@ import 'package:coinpilot/search.dart';
 import 'package:coinpilot/store.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-/// Batch 4 examples. WillowWallet for Windows checks the same ones (Services/SelfTest.cs, "Owed:", "Taxes:"… checks).
+/// Batch 4 examples. LedgerHawk for Windows checks the same ones (Services/SelfTest.cs, "Owed:", "Taxes:"… checks).
 void main() {
   setUp(() => Money.currency = currencies.first);
   final today = DateTime(2026, 11, 20);

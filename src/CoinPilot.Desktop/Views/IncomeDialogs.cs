@@ -28,7 +28,7 @@ public sealed class IncomeDialog : DialogShell
 
     public IncomeDialog(IncomeSource? existing)
         : base(existing == null ? "Add income" : "Edit income",
-               existing == null ? "A paycheck or other money that comes in regularly. WillowWallet adds it on payday, or asks how much if it changes." : "Change the details, or delete it. Income already recorded stays in Transactions.",
+               existing == null ? "A paycheck or other money that comes in regularly. LedgerHawk adds it on payday, or asks how much if it changes." : "Change the details, or delete it. Income already recorded stays in Transactions.",
                allowDelete: existing != null, saveText: existing == null ? "Add income" : "Save")
     {
         HeaderGlyph = "";
@@ -51,7 +51,7 @@ public sealed class IncomeDialog : DialogShell
         _category = AddField("Category", CategoryChips(categories, _target.Category));
         _account = AddField("Deposited to", Chips(DataStore.AccountChoices(_target.Account), _target.Account));
         _autoAdd = AddField("On payday", Check("Add it to Transactions automatically", _target.AutoAdd),
-            hint: "Off: WillowWallet asks you to confirm each payday instead.");
+            hint: "Off: LedgerHawk asks you to confirm each payday instead.");
         _note = AddField("Note", new TextBox { Text = _target.Note });
 
         foreach (var chip in _kind.Children.OfType<RadioButton>().Concat(_repeats.Children.OfType<RadioButton>()))
@@ -120,7 +120,7 @@ public sealed class IncomeDialog : DialogShell
 
 /// <summary>
 /// Payday: for income that changes (or that you confirm each time), asks how much came in and adds it to Transactions.
-/// Shown when WillowWallet opens on or after a payday, and from the Income page.
+/// Shown when LedgerHawk opens on or after a payday, and from the Income page.
 /// </summary>
 public sealed class PaydayDialog : DialogShell
 {
@@ -173,7 +173,7 @@ public sealed class PaydayDialog : DialogShell
             _rows.Add(new Row(s, check, amount, s.NextDate.Date > DateTime.Today ? DateTime.Today : s.NextDate.Date));
         }
         Body.Children.Add(list);
-        var hint = new TextBlock { Text = "Not here yet? Untick it and WillowWallet asks again next time it opens.", FontSize = 12.5, TextWrapping = TextWrapping.Wrap };
+        var hint = new TextBlock { Text = "Not here yet? Untick it and LedgerHawk asks again next time it opens.", FontSize = 12.5, TextWrapping = TextWrapping.Wrap };
         hint.SetResourceReference(TextBlock.ForegroundProperty, "Brush.TextMuted");
         Body.Children.Add(hint);
         Loaded += (_, _) => _rows.FirstOrDefault(r => r.Source.Varies)?.Amount.Focus();

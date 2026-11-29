@@ -12,13 +12,13 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <LangVersion>latest</LangVersion>
     <RootNamespace>CoinPilot</RootNamespace>
-    <AssemblyName>WillowWallet</AssemblyName>
-    <Product>WillowWallet</Product>
+    <AssemblyName>LedgerHawk</AssemblyName>
+    <Product>LedgerHawk</Product>
     <Company>Bytehawk Studio</Company>
     <Authors>Bytehawk Studio</Authors>
-    <Description>WillowWallet: budgets, transactions, accounts, debts, bills, goals, reports and tax documents.</Description>
+    <Description>LedgerHawk: budgets, transactions, accounts, debts, bills, goals, reports and tax documents.</Description>
     <!-- Releasing: change this and push to main. CI builds, tests and publishes GitHub Release v<Version>. -->
-    <Version>1.7.1</Version>
+    <Version>1.7.2</Version>
     <Copyright>© 2026 Bytehawk Studio</Copyright>
     <!-- Lets the project at least restore/compile on non-Windows machines; the app itself is Windows-only. -->
     <EnableWindowsTargeting>true</EnableWindowsTargeting>

@@ -1,7 +1,7 @@
 namespace WillowWallet.Server;
 
 /// <summary>
-/// Settings that need a restart, from environment variables (WW_*) or appsettings.json ("WillowWallet" section):
+/// Settings that need a restart, from environment variables (WW_*) or appsettings.json ("LedgerHawk" section):
 /// WW_DATA (data folder), WW_PORT (default 8484), WW_HTTPS_PORT + WW_HTTPS_CERT + WW_HTTPS_CERT_PASSWORD (optional),
 /// WW_ADMIN_USERNAME + WW_ADMIN_PASSWORD (create the first admin without the setup page).
 /// </summary>

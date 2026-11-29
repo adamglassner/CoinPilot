@@ -138,7 +138,7 @@ class _TaxActions extends StatelessWidget {
         ),
         if (!here) ...[
           const SizedBox(height: 8),
-          const HintNote('It was added on another device. It downloads the next time WillowWallet syncs.', icon: Icons.cloud_download_outlined),
+          const HintNote('It was added on another device. It downloads the next time LedgerHawk syncs.', icon: Icons.cloud_download_outlined),
         ],
         const SizedBox(height: 8),
         OutlinedButton.icon(
@@ -219,7 +219,7 @@ class _TaxDocSheetState extends State<TaxDocSheet> {
   }
 
   Future<void> _delete() async {
-    final ok = await confirm(context, title: 'Delete ${_d.title}?', message: 'The document and its file are removed from WillowWallet.', confirmText: 'Delete', danger: true);
+    final ok = await confirm(context, title: 'Delete ${_d.title}?', message: 'The document and its file are removed from LedgerHawk.', confirmText: 'Delete', danger: true);
     if (!ok || !mounted) return;
     final store = StoreScope.read(context);
     final path = store.taxPath(widget.existing);

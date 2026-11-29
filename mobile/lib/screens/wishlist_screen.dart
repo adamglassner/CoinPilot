@@ -11,7 +11,7 @@ import '../theme.dart';
 import '../widgets.dart';
 import 'transaction_sheet.dart';
 
-/// Things you want, with a cooling-off period: WillowWallet asks again later whether you still want each one.
+/// Things you want, with a cooling-off period: LedgerHawk asks again later whether you still want each one.
 class WishlistScreen extends StatelessWidget {
   const WishlistScreen({super.key});
 
@@ -46,7 +46,7 @@ class WishlistScreen extends StatelessWidget {
           const EmptyState(
             icon: Icons.favorite_border_rounded,
             title: 'Nothing on your wishlist',
-            text: 'Add things you\'re tempted to buy. WillowWallet asks again after the cooling-off period, and shows whether it fits what\'s safe to spend.',
+            text: 'Add things you\'re tempted to buy. LedgerHawk asks again after the cooling-off period, and shows whether it fits what\'s safe to spend.',
           ),
         if (ready.isNotEmpty) ...[const SectionTitle('Ready to decide'), ListPanel(children: [for (final w in ready) tile(w)])],
         if (waiting.isNotEmpty) ...[const SectionTitle('Cooling off'), ListPanel(children: [for (final w in waiting) tile(w)])],

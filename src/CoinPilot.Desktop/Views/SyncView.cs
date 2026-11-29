@@ -8,8 +8,8 @@ using WillowWallet.Sync;
 namespace CoinPilot.Views;
 
 /// <summary>
-/// Sync & Devices: connect this PC to a WillowWallet Server (sign in or create an account), see sync status and the
-/// devices on the account. Without a server, WillowWallet keeps everything on this PC as before.
+/// Sync & Devices: connect this PC to a LedgerHawk Server (sign in or create an account), see sync status and the
+/// devices on the account. Without a server, LedgerHawk keeps everything on this PC as before.
 /// </summary>
 public sealed class SyncView : DataPage
 {
@@ -34,7 +34,7 @@ public sealed class SyncView : DataPage
 
     protected override void Build()
     {
-        Add(PageKit.Header("", "Sync & Devices", "Keep WillowWallet up to date on this PC and your phone, with a server you run yourself."));
+        Add(PageKit.Header("", "Sync & Devices", "Keep LedgerHawk up to date on this PC and your phone, with a server you run yourself."));
         if (SyncEngine.IsConnected) BuildConnected();
         else BuildConnect();
     }
@@ -71,7 +71,7 @@ public sealed class SyncView : DataPage
         form.Children.Add(urlRow);
         form.Children.Add(Hint(_checked != null
             ? $"✓ {_checked.Name} · version {_checked.Version}" + (_checked.Syncing ? "" : " · syncing is stopped right now") + (_checked.OpenSignup ? " · anyone can sign up" : " · sign-up needs an invite code")
-            : "The address of your WillowWallet Server, like http://192.168.1.20:8484. The person who runs it can tell you."));
+            : "The address of your LedgerHawk Server, like http://192.168.1.20:8484. The person who runs it can tell you."));
 
         if (!signedOut)
         {
@@ -108,7 +108,7 @@ public sealed class SyncView : DataPage
             form.Children.Add(Hint(_checked?.OpenSignup == true ? "Not needed on this server." : "Ask the person who runs the server for one."));
         }
 
-        // Already using WillowWallet on this PC: say what happens to its data, and let them choose
+        // Already using LedgerHawk on this PC: say what happens to its data, and let them choose
         int local = DataStore.SyncStores.Sum(st => st.Count);
         if (!signedOut && local > 0)
         {
@@ -116,7 +116,7 @@ public sealed class SyncView : DataPage
             form.Children.Add(DataChoice(true, "Upload it to the server (recommended)",
                 $"All {local:N0} records (accounts, transactions, budgets, bills, debts, goals, receipts and tax files) are encrypted and copied to your account, and stay on this PC. If the account already has data from another device, the two are combined."));
             form.Children.Add(DataChoice(false, "Don't upload it",
-                "This PC switches to your account's data on the server. A backup of what's here now is saved to Documents\\WillowWallet backups first, so you can restore it later."));
+                "This PC switches to your account's data on the server. A backup of what's here now is saved to Documents\\LedgerHawk backups first, so you can restore it later."));
         }
 
         if (_error != null) form.Children.Add(Banner("", _error, danger: true));
@@ -136,7 +136,7 @@ public sealed class SyncView : DataPage
         if (signedOut) links.Children.Add(PageKit.Link("Stop syncing on this PC", () => _ = StopSyncing()));
         form.Children.Add(links);
 
-        cols.Children.Add(PageKit.Card(form, signedOut ? "Sign in again" : "Connect to a WillowWallet Server").At(0));
+        cols.Children.Add(PageKit.Card(form, signedOut ? "Sign in again" : "Connect to a LedgerHawk Server").At(0));
         cols.Children.Add(HowItWorks().At(2));
         Add(cols);
     }
@@ -157,10 +157,10 @@ public sealed class SyncView : DataPage
         var panel = new StackPanel();
         foreach (var (glyph, title, text) in new[]
                  {
-                     ("", "Your data stays on this PC", "Sync adds a copy on your server. WillowWallet keeps working offline and catches up when it can reach the server."),
+                     ("", "Your data stays on this PC", "Sync adds a copy on your server. LedgerHawk keeps working offline and catches up when it can reach the server."),
                      ("", "Encrypted before it leaves", "Your budgets, transactions, receipts and tax documents are locked with your password. The server stores them but can't read them."),
-                     ("", "Your PC and your phone", "Sign in with the same account in WillowWallet for Android to see everything on both."),
-                     ("", "Your own server", "Run WillowWallet Server on a PC, a Raspberry Pi, a NAS or with Docker. Get it from the Bytehawk Studio Launcher or GitHub."),
+                     ("", "Your PC and your phone", "Sign in with the same account in LedgerHawk for Android to see everything on both."),
+                     ("", "Your own server", "Run LedgerHawk Server on a PC, a Raspberry Pi, a NAS or with Docker. Get it from the Bytehawk Studio Launcher or GitHub."),
                  })
         {
             var row = new DockPanel { Margin = new Thickness(0, 0, 0, 16) };
@@ -175,7 +175,7 @@ public sealed class SyncView : DataPage
             row.Children.Add(words);
             panel.Children.Add(row);
         }
-        var link = PageKit.Ghost("", "Get WillowWallet Server", (_, _) =>
+        var link = PageKit.Ghost("", "Get LedgerHawk Server", (_, _) =>
             Process.Start(new ProcessStartInfo("https://github.com/adamglassner/CoinPilot/releases?q=server") { UseShellExecute = true }));
         link.HorizontalAlignment = HorizontalAlignment.Left;
         panel.Children.Add(link);
@@ -231,9 +231,9 @@ public sealed class SyncView : DataPage
             {
                 try
                 {
-                    var folder = System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "WillowWallet backups");
+                    var folder = System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "LedgerHawk backups");
                     System.IO.Directory.CreateDirectory(folder);
-                    backup = System.IO.Path.Combine(folder, $"WillowWallet backup {DateTime.Now:yyyy-MM-dd HHmm} before sync.zip");
+                    backup = System.IO.Path.Combine(folder, $"LedgerHawk backup {DateTime.Now:yyyy-MM-dd HHmm} before sync.zip");
                     Backup.Create(backup);
                 }
                 catch (Exception ex)
@@ -252,7 +252,7 @@ public sealed class SyncView : DataPage
         }
         if (await SyncEngine.FirstSyncAsync(serverOnly))
             Toaster.Show(serverOnly
-                ? backup != null ? "Signed in. This PC now has your account's data; the old data is backed up in Documents\\WillowWallet backups." : "Signed in. This PC now has your account's data."
+                ? backup != null ? "Signed in. This PC now has your account's data; the old data is backed up in Documents\\LedgerHawk backups." : "Signed in. This PC now has your account's data."
                 : local > 0 ? $"Uploaded {local:N0} records to {SyncEngine.Settings?.ServerName ?? "your server"}. Changes now sync automatically."
                 : "Signed in and synced. Changes now go to your other devices automatically.");
     }
@@ -302,7 +302,7 @@ public sealed class SyncView : DataPage
         var now = new StackPanel();
         if (!ok && SyncEngine.Problem != null) now.Children.Add(Banner(state == SyncEngine.State.Paused ? "" : "", SyncEngine.Problem, danger: state != SyncEngine.State.Paused));
         now.Children.Add(Ui.Text(state == SyncEngine.State.Syncing ? "Syncing now…" :
-            SyncEngine.LastSync is DateTime t ? $"Last synced {t:dddd, MMMM d} at {t:h:mm tt}. WillowWallet syncs a few seconds after each change and every minute while it's open." :
+            SyncEngine.LastSync is DateTime t ? $"Last synced {t:dddd, MMMM d} at {t:h:mm tt}. LedgerHawk syncs a few seconds after each change and every minute while it's open." :
             "Not synced yet.", muted: true).Also(x => { x.TextWrapping = TextWrapping.Wrap; x.Margin = new Thickness(0, 0, 0, 14); }));
         var syncNow = PageKit.Primary("", state == SyncEngine.State.Syncing ? "Syncing…" : "Sync now", async (_, _) =>
         {
@@ -374,7 +374,7 @@ public sealed class SyncView : DataPage
                 row.Children.Add(words);
                 devs.Children.Add(row);
             }
-            devs.Children.Add(Ui.Text("To add your phone, install WillowWallet for Android and sign in with the same server, username and password.", muted: true, size: 12.5)
+            devs.Children.Add(Ui.Text("To add your phone, install LedgerHawk for Android and sign in with the same server, username and password.", muted: true, size: 12.5)
                 .Also(t => { t.TextWrapping = TextWrapping.Wrap; t.Margin = new Thickness(0, 12, 0, 0); }));
         }
         right.Children.Add(PageKit.Card(devs, "Devices on this account"));
@@ -423,7 +423,7 @@ public sealed class SyncView : DataPage
 
     private async Task StopSyncing()
     {
-        var ok = new ConfirmDialog("Stop syncing on this PC?", "Your data stays on this PC and WillowWallet keeps working as before. The copy on the server stays too, so you can sign in again any time.", "Stop syncing") { Owner = Window.GetWindow(this) };
+        var ok = new ConfirmDialog("Stop syncing on this PC?", "Your data stays on this PC and LedgerHawk keeps working as before. The copy on the server stays too, so you can sign in again any time.", "Stop syncing") { Owner = Window.GetWindow(this) };
         if (ok.ShowDialog() != true) return;
         await SyncEngine.SignOutAsync();
         _account = null;

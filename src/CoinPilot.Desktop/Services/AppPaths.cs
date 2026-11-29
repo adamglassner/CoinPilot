@@ -3,8 +3,9 @@ using System.IO;
 namespace CoinPilot.Services;
 
 /// <summary>
-/// Where WillowWallet keeps its settings and data: %AppData%\WillowWallet. The app used to be called CoinPilot, so the
-/// first time it runs after the rename it moves %AppData%\CoinPilot here (and keeps using the old folder if it can't).
+/// Where LedgerHawk keeps its settings and data: %AppData%\LedgerHawk. The app used to be called LedgerHawk (and
+/// CoinPilot before that), so the first time it runs after a rename it moves the old folder here (and keeps using the
+/// old folder if it can't).
 /// </summary>
 public static class AppPaths
 {
@@ -13,12 +14,15 @@ public static class AppPaths
     private static string Resolve()
     {
         string appData = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
-        string root = Path.Combine(appData, "WillowWallet");
-        string old = Path.Combine(appData, "CoinPilot");
-        if (!Directory.Exists(root) && Directory.Exists(old))
+        string root = Path.Combine(appData, "LedgerHawk");
+        if (Directory.Exists(root)) return root;
+        foreach (var name in new[] { "LedgerHawk", "CoinPilot" })
         {
+            string old = Path.Combine(appData, name);
+            if (!Directory.Exists(old)) continue;
             try { Directory.Move(old, root); }
             catch (Exception) { return old; } // in use or no permission: keep working from the old folder
+            break;
         }
         return root;
     }

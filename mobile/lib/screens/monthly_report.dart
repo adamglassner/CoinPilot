@@ -121,7 +121,7 @@ class _MonthlyReportScreenState extends State<MonthlyReportScreen> {
 
   Future<void> _save(BuildContext context, MonthlyReport r, String name) async {
     final html = monthlyReportHtml(r, name);
-    final ok = await Platform2.saveFile('WillowWallet ${name.replaceAll(RegExp(r'[^A-Za-z0-9 –-]'), '')}.html', Uint8List.fromList(utf8.encode(html)));
+    final ok = await Platform2.saveFile('LedgerHawk ${name.replaceAll(RegExp(r'[^A-Za-z0-9 –-]'), '')}.html', Uint8List.fromList(utf8.encode(html)));
     if (ok && context.mounted) toast(context, 'Saved. Open it in a browser to print or save as PDF.');
   }
 }
@@ -134,11 +134,11 @@ String monthlyReportHtml(MonthlyReport r, String name) {
     for (final (cat, spent, avail) in r.budgets) '<tr><td>${e(cat)}</td><td>${m(spent)}</td><td>${m(avail)}</td><td class="${spent > avail ? 'bad' : 'ok'}">${spent > avail ? 'Over' : 'On track'}</td></tr>',
   ].join();
   final cats = [for (final c in r.topCategories) '<tr><td>${e(c.key)}</td><td>${m(c.value)}</td></tr>'].join();
-  return '''<!doctype html><html><head><meta charset="utf-8"><title>WillowWallet · ${e(name)}</title>
+  return '''<!doctype html><html><head><meta charset="utf-8"><title>LedgerHawk · ${e(name)}</title>
 <style>body{font-family:system-ui,sans-serif;max-width:720px;margin:32px auto;color:#14211B;padding:0 16px}h1{margin:0}h2{margin-top:28px;font-size:18px}
 .tiles{display:flex;gap:12px;flex-wrap:wrap}.tile{flex:1;min-width:140px;border:1px solid #dde5e0;border-radius:12px;padding:12px}.tile b{display:block;font-size:22px}
 table{width:100%;border-collapse:collapse}td{padding:6px 4px;border-bottom:1px solid #eef2ef}.bad{color:#c2410c;font-weight:600}.ok{color:#1f7a55}.muted{color:#6b7a73}</style></head><body>
-<p class="muted">WillowWallet monthly report</p><h1>${e(name)}</h1>
+<p class="muted">LedgerHawk monthly report</p><h1>${e(name)}</h1>
 <div class="tiles"><div class="tile">Came in<b>${m(r.income)}</b></div><div class="tile">Spent<b>${m(r.spent)}</b></div>
 <div class="tile">${r.saved >= 0 ? 'Saved' : 'Overspent'}<b>${m(r.saved.abs())}</b>${r.savingsRate == null ? '' : '${(r.savingsRate! * 100).round()}% of income'}</div>
 <div class="tile">Net worth<b>${m(r.netWorthEnd)}</b>${e(Money.format(r.netWorthEnd - r.netWorthStart, signed: true, whole: true))} this month</div></div>

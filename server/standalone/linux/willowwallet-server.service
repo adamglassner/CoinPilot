@@ -1,5 +1,5 @@
 [Unit]
-Description=WillowWallet Server (sync for the WillowWallet budgeting app)
+Description=LedgerHawk Server (sync for the LedgerHawk budgeting app)
 After=network-online.target
 Wants=network-online.target
 

@@ -1,6 +1,6 @@
 name: Mac and Linux
 
-# WillowWallet for Mac and Linux (Flutter, from the same code as the Android app in mobile/, with a sidebar like the
+# LedgerHawk for Mac and Linux (Flutter, from the same code as the Android app in mobile/, with a sidebar like the
 # Windows app). Every push to main that touches mobile/ and manual runs build both. When main has a new version, the
 # .dmg (Mac) and .AppImage/.tar.gz (Linux) are added to the GitHub Release v<version> that the Windows workflow publishes
 # (all the apps share one version number).
@@ -37,7 +37,7 @@ jobs:
           release=false
           if [ "$GITHUB_REF" = "refs/heads/main" ] && [ "$GITHUB_EVENT_NAME" = "push" ]; then release=true; fi
           echo "release=$release" >> "$GITHUB_OUTPUT"
-          echo "WillowWallet for Linux $v (release: $release)"
+          echo "LedgerHawk for Linux $v (release: $release)"
 
       - name: Linux build tools
         run: |
@@ -61,22 +61,22 @@ jobs:
           v=${{ steps.ver.outputs.version }}
           b=build/linux/x64/release/bundle
           mkdir -p dist
-          tar -C "$b" -czf "dist/WillowWallet-$v-linux-x64.tar.gz" .
+          tar -C "$b" -czf "dist/LedgerHawk-$v-linux-x64.tar.gz" .
           app=build/AppDir
           rm -rf $app && mkdir -p $app
           cp -r $b/. $app/
-          cp assets/coinpilot.png $app/willowwallet.png
-          printf '[Desktop Entry]\nType=Application\nName=WillowWallet\nComment=Budgets, bills, debts and goals\nExec=willowwallet\nIcon=willowwallet\nCategories=Office;Finance;\nTerminal=false\n' > $app/willowwallet.desktop
-          printf '#!/bin/sh\nHERE="$(dirname "$(readlink -f "$0")")"\nexec "$HERE/willowwallet" "$@"\n' > $app/AppRun
-          chmod +x $app/AppRun $app/willowwallet
+          cp assets/coinpilot.png $app/ledgerhawk.png
+          printf '[Desktop Entry]\nType=Application\nName=LedgerHawk\nComment=Budgets, bills, debts and goals\nExec=ledgerhawk\nIcon=ledgerhawk\nCategories=Office;Finance;\nTerminal=false\n' > $app/ledgerhawk.desktop
+          printf '#!/bin/sh\nHERE="$(dirname "$(readlink -f "$0")")"\nexec "$HERE/ledgerhawk" "$@"\n' > $app/AppRun
+          chmod +x $app/AppRun $app/ledgerhawk
           curl -sSL -o appimagetool https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage
           chmod +x appimagetool
-          ARCH=x86_64 ./appimagetool --appimage-extract-and-run $app "dist/WillowWallet-$v-x86_64.AppImage"
+          ARCH=x86_64 ./appimagetool --appimage-extract-and-run $app "dist/LedgerHawk-$v-x86_64.AppImage"
           ls -la dist
 
       - uses: actions/upload-artifact@v4
         with:
-          name: WillowWallet-Linux-${{ steps.ver.outputs.version }}
+          name: LedgerHawk-Linux-${{ steps.ver.outputs.version }}
           path: mobile/dist/*
 
       - name: Add to the GitHub Release
@@ -127,17 +127,17 @@ jobs:
       - name: Package (.dmg)
         run: |
           v=${{ steps.ver.outputs.version }}
-          app=build/macos/Build/Products/Release/WillowWallet.app
-          lipo -info "$app/Contents/MacOS/WillowWallet" || true
+          app=build/macos/Build/Products/Release/LedgerHawk.app
+          lipo -info "$app/Contents/MacOS/LedgerHawk" || true
           mkdir -p dist dmg
           cp -R "$app" dmg/
           ln -s /Applications dmg/Applications
-          hdiutil create -volname "WillowWallet $v" -srcfolder dmg -ov -format UDZO "dist/WillowWallet-$v-macOS.dmg"
+          hdiutil create -volname "LedgerHawk $v" -srcfolder dmg -ov -format UDZO "dist/LedgerHawk-$v-macOS.dmg"
           ls -la dist
 
       - uses: actions/upload-artifact@v4
         with:
-          name: WillowWallet-Mac-${{ steps.ver.outputs.version }}
+          name: LedgerHawk-Mac-${{ steps.ver.outputs.version }}
           path: mobile/dist/*
 
       - name: Add to the GitHub Release

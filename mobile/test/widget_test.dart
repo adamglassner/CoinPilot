@@ -32,7 +32,7 @@ void main() {
     final store = Store.memory();
     await tester.pumpWidget(CoinPilotApp(store: store, showSetup: false));
     await tester.pumpAndSettle();
-    expect(find.text('Welcome to WillowWallet'), findsOneWidget);
+    expect(find.text('Welcome to LedgerHawk'), findsOneWidget);
 
     await tester.tap(find.byTooltip('Add transaction'));
     await tester.pumpAndSettle();
@@ -56,7 +56,7 @@ void main() {
     expect(store.transactions.single.cents, -1250);
     expect(store.transactions.single.category, 'Dining out');
     expect(find.text('Corner Cafe'), findsWidgets);
-    expect(find.text('Welcome to WillowWallet'), findsNothing);
+    expect(find.text('Welcome to LedgerHawk'), findsNothing);
     await settle(tester);
 
     // The next transaction for the same payee gets the category automatically
@@ -80,7 +80,7 @@ void main() {
     final store = Store.memory()..loadSample();
     await tester.pumpWidget(CoinPilotApp(store: store));
     await tester.pumpAndSettle();
-    expect(find.textContaining(RegExp('Left to spend|Over budget')), findsOneWidget);
+    expect(find.textContaining(RegExp(r'^(Left to spend|Over budget) in ')), findsOneWidget);
 
     for (final name in ['Transactions', 'Budgets', 'More', 'Home']) {
       await tester.tap(tab(name));
@@ -223,7 +223,7 @@ void main() {
     final store = Store.memory()..loadSample();
     await tester.pumpWidget(CoinPilotApp(store: store));
     await tester.pumpAndSettle();
-    expect(find.textContaining(RegExp('Left to spend|Over budget')), findsOneWidget);
+    expect(find.textContaining(RegExp(r'^(Left to spend|Over budget) in ')), findsOneWidget);
     for (final page in ['Transactions', 'Budgets', 'Forecast', 'Accounts', 'Debts', 'Bills', 'Income', 'Goals', 'Receipts', 'Household', 'Reports', 'Taxes', 'Sync & Devices', 'Settings', 'Dashboard']) {
       await tester.tap(find.text(page).first);
       await tester.pumpAndSettle();
@@ -262,9 +262,9 @@ void main() {
     expect(tester.takeException(), isNull);
 
     // The app name at the top isn't cut off
-    final name = tester.renderObject<RenderParagraph>(find.text('WillowWallet'));
+    final name = tester.renderObject<RenderParagraph>(find.text('LedgerHawk'));
     expect(name.didExceedMaxLines, isFalse);
-    expect(tester.getRect(find.text('WillowWallet')).right, lessThan(360));
+    expect(tester.getRect(find.text('LedgerHawk')).right, lessThan(360));
 
     // More: tiles for pages not in the bar, and the Bottom bar setting
     await tester.tap(tab('More'));
@@ -324,6 +324,9 @@ void main() {
     await tester.pumpAndSettle();
     final card = find.byKey(const Key('forecast-card'));
     await tester.scrollUntilVisible(card, 200, scrollable: find.byType(Scrollable).first);
+    // Keep it clear of the bottom bar (late in the month the alerts above push it down)
+    await Scrollable.ensureVisible(tester.element(card), alignment: 0.3);
+    await tester.pumpAndSettle();
     expect(find.descendant(of: card, matching: find.textContaining('Safe to spend')), findsOneWidget);
     await tester.tap(card);
     await tester.pumpAndSettle();

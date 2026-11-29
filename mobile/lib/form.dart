@@ -4,7 +4,7 @@ enum HostOs { android, macos, linux }
 
 HostOs hostOs = HostOs.android;
 
-/// The computer apps: a sidebar like WillowWallet for Windows, dialogs instead of bottom sheets.
+/// The computer apps: a sidebar like LedgerHawk for Windows, dialogs instead of bottom sheets.
 bool get isDesktop => hostOs != HostOs.android;
 
 /// "Android", "Mac" or "Linux" (for the sync device name, What's new and messages like "Saved on this Mac").

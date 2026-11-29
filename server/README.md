@@ -1,6 +1,6 @@
-# WillowWallet Server
+# LedgerHawk Server
 
-Your own sync server for WillowWallet. It keeps WillowWallet for Windows and WillowWallet for Android in step, with
+Your own sync server for LedgerHawk. It keeps LedgerHawk for Windows and LedgerHawk for Android in step, with
 an account for each person in your household, and a web panel to start, stop and watch it.
 
 - **End-to-end encrypted.** Each device encrypts your data with a key made from your password before sending it.
@@ -16,9 +16,9 @@ Pick one. All of them listen on port **8484** and keep their data in one folder 
 
 ### Windows
 
-Download **WillowWalletServer-<version>-Setup.exe** from the
+Download **LedgerHawkServer-<version>-Setup.exe** from the
 [latest server release](https://github.com/adamglassner/coinpilot/releases?q=server-v) (or click **Get server** on
-WillowWallet in the Bytehawk Studio Launcher) and run it. It installs a Windows service that starts with Windows,
+LedgerHawk in the Bytehawk Studio Launcher) and run it. It installs a Windows service that starts with Windows,
 can open the firewall for your home network, and opens the web panel when it's done.
 
 Data: `C:\ProgramData\WillowWallet Server`.
@@ -36,13 +36,13 @@ x64 and ARM64 and has a health check.
 
 ### Linux (standalone)
 
-Download **WillowWalletServer-<version>-linux-x64.tar.gz** (or `linux-arm64` for a Raspberry Pi 4/5), unpack it and
+Download **LedgerHawkServer-<version>-linux-x64.tar.gz** (or `linux-arm64` for a Raspberry Pi 4/5), unpack it and
 run `sudo ./install.sh`. That installs it to `/opt/willowwallet-server` as a systemd service (data in
 `/var/lib/willowwallet-server`). To try it without installing, run `./start-here.sh`.
 
 ### Windows without installing
 
-Unzip **WillowWalletServer-<version>-win-x64.zip** and double-click `Start-WillowWallet-Server.cmd`. Data goes in the
+Unzip **LedgerHawkServer-<version>-win-x64.zip** and double-click `Start-LedgerHawk-Server.cmd`. Data goes in the
 `data` folder next to it. `Install-Service.ps1` turns it into a Windows service later.
 
 ## Uninstall
@@ -50,9 +50,9 @@ Unzip **WillowWalletServer-<version>-win-x64.zip** and double-click `Start-Willo
 Uninstalling keeps the server's data (every account and everything synced) unless you choose to delete it, so a
 reinstall picks up where it left off. Phones and PCs always keep their own copy.
 
-- **Windows installer:** Start Menu → **Uninstall WillowWallet Server**, Settings → Apps, or **Get server →
+- **Windows installer:** Start Menu → **Uninstall LedgerHawk Server**, Settings → Apps, or **Get server →
   Uninstall** in the Bytehawk Studio Launcher. It asks whether to delete the data too (default: keep it).
-  Silent: `"C:\Program Files\WillowWallet Server\unins000.exe" /SILENT /DELETEDATA=1` (leave out `/DELETEDATA=1`
+  Silent: `"C:\Program Files\LedgerHawk Server\unins000.exe" /SILENT /DELETEDATA=1` (leave out `/DELETEDATA=1`
   to keep the data).
 - **Docker:** `docker rm -f willowwallet`, then `docker volume rm willowwallet-data` to delete the data
   (with Compose: `docker compose down`, and delete the `willowwallet-data` folder).
@@ -64,12 +64,12 @@ reinstall picks up where it left off. Phones and PCs always keep their own copy.
 ## First run
 
 Open `http://<server>:8484` in a browser. The first visit asks you to create the **admin** account for the web
-panel (this is separate from the WillowWallet accounts people sync with).
+panel (this is separate from the LedgerHawk accounts people sync with).
 
 Then, from the panel:
 
 1. **Invites** → create an invite code for each person, or turn on **Open sign-up** in **Settings**.
-2. On the PC: WillowWallet → **Sync & Devices** → enter the server address, choose **Create account**, and save the
+2. On the PC: LedgerHawk → **Sync & Devices** → enter the server address, choose **Create account**, and save the
    recovery key it shows.
 3. On the phone: **Settings → Sync** → the same server address, **Sign in** with that account.
 
@@ -92,12 +92,12 @@ The apps talk plain HTTP on your home network. To sync from anywhere, put the se
 | HTTPS certificate (.pfx) | `WW_HTTPS_CERT`, `WW_HTTPS_CERT_PASSWORD` | |
 | First admin, without the setup page | `WW_ADMIN_USERNAME`, `WW_ADMIN_PASSWORD` | |
 
-The same settings can go in `appsettings.json` under `"WillowWallet"` (`Port`, `DataFolder`, `HttpsPort`,
+The same settings can go in `appsettings.json` under `"LedgerHawk"` (`Port`, `DataFolder`, `HttpsPort`,
 `HttpsCertificate`, `HttpsCertificatePassword`).
 
 ## Forgotten passwords
 
-- **A WillowWallet account:** use **Forgot your password?** in the app with the recovery key saved when the account
+- **A LedgerHawk account:** use **Forgot your password?** in the app with the recovery key saved when the account
   was made. The server can't reset it: without the password or the recovery key, the data can't be unlocked. The
   admin can still erase the account's synced data so it can start over from a device that has it.
 - **The web panel admin:** stop the server, start it once with `WW_ADMIN_USERNAME` and `WW_ADMIN_PASSWORD` set to a

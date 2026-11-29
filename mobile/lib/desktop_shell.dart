@@ -39,7 +39,7 @@ class _Section {
   final IconData icon, selectedIcon;
 }
 
-/// The Mac and Linux app: a sidebar like WillowWallet for Windows (Dashboard, Transactions, Budgets, Accounts, Debts,
+/// The Mac and Linux app: a sidebar like LedgerHawk for Windows (Dashboard, Transactions, Budgets, Accounts, Debts,
 /// Bills, Income, Goals, Reports, Taxes, Sync & Devices, Settings), with each page in the main area and dialogs for
 /// adding and editing. Ctrl/⌘+N adds a transaction; Ctrl/⌘+1…9 switch pages.
 class DesktopShell extends StatefulWidget {
@@ -264,7 +264,7 @@ class _Sidebar extends StatelessWidget {
                 children: [
                   const CoinLogo(size: 32),
                   const SizedBox(width: 10),
-                  Expanded(child: Text('WillowWallet', style: display(19, p.heroText, weight: FontWeight.w800))),
+                  Expanded(child: Text('LedgerHawk', style: display(19, p.heroText, weight: FontWeight.w800))),
                 ],
               ),
             ),

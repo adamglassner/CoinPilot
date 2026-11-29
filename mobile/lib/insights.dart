@@ -11,7 +11,7 @@ import 'store.dart';
 
 // Insights: spending alerts, the paycheck planner and this year compared with last.
 //
-// WillowWallet for Windows does the same (Data/Insights.cs); the tests on both sides use the same examples.
+// LedgerHawk for Windows does the same (Data/Insights.cs); the tests on both sides use the same examples.
 
 /// Something worth knowing now: a budget running low, a bill whose price changed, an unusual charge, a coming dip.
 class MoneyAlert {

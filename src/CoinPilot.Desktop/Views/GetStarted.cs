@@ -9,7 +9,7 @@ using CoinPilot.Services;
 namespace CoinPilot.Views;
 
 /// <summary>
-/// Get started: the full-window setup that opens the first time WillowWallet runs with no data (and again from
+/// Get started: the full-window setup that opens the first time LedgerHawk runs with no data (and again from
 /// Settings or the Dashboard). Welcome → accounts → income and budgets → bills → debts → protection → done.
 /// Every step can be skipped, and everything it creates is ordinary data that can be changed later.
 /// </summary>
@@ -74,7 +74,7 @@ public sealed class GetStarted : UserControl
             Source = new System.Windows.Media.Imaging.BitmapImage(new Uri("pack://application:,,,/Assets/coinpilot.png")),
             Width = 34, Height = 34, Margin = new Thickness(0, 0, 10, 0),
         }.Also(i => RenderOptions.SetBitmapScalingMode(i, BitmapScalingMode.HighQuality)));
-        var name = new TextBlock { Text = "WillowWallet", FontSize = 22, FontWeight = FontWeights.Bold, VerticalAlignment = VerticalAlignment.Center };
+        var name = new TextBlock { Text = "LedgerHawk", FontSize = 22, FontWeight = FontWeights.Bold, VerticalAlignment = VerticalAlignment.Center };
         name.SetResourceReference(TextBlock.FontFamilyProperty, "DisplayFont");
         name.SetResourceReference(TextBlock.ForegroundProperty, "Brush.SidebarText");
         logo.Children.Add(name);
@@ -342,13 +342,13 @@ public sealed class GetStarted : UserControl
 
     private void BuildWelcome()
     {
-        Title("Welcome to WillowWallet",
+        Title("Welcome to LedgerHawk",
             "Let's set up your money in a few minutes: the accounts you use, what you bring home, the bills you pay and the debts you're paying off. You can skip any step and change everything later.");
 
         var grid = new System.Windows.Controls.Primitives.UniformGrid { Columns = 3, Margin = new Thickness(0, 0, -12, 0) };
         grid.Children.Add(Choice("", "Set up step by step", "About 5 minutes. Accounts, income, budgets, bills and debts.", () => Show(Step.Accounts), highlight: true));
-        grid.Children.Add(Choice("", "I use WillowWallet on another device", "Connect to your WillowWallet Server and bring your data here.", () => Finish("sync")));
-        grid.Children.Add(Choice("", "Restore a backup", "Bring back a WillowWallet backup (.zip) from this or another PC.", () =>
+        grid.Children.Add(Choice("", "I use LedgerHawk on another device", "Connect to your LedgerHawk Server and bring your data here.", () => Finish("sync")));
+        grid.Children.Add(Choice("", "Restore a backup", "Bring back a LedgerHawk backup (.zip) from this or another PC.", () =>
         {
             SettingsView.Restore();
             if (!DataStore.IsEmpty) Finish(null);
@@ -359,7 +359,7 @@ public sealed class GetStarted : UserControl
         var lockIcon = Ui.Text("", size: 14, brushKey: "Brush.Accent").Also(t => { t.Style = (Style)FindResource("Icon"); t.Margin = new Thickness(0, 2, 10, 0); t.VerticalAlignment = VerticalAlignment.Top; });
         DockPanel.SetDock(lockIcon, Dock.Left);
         privacy.Children.Add(lockIcon);
-        privacy.Children.Add(Hint("Everything stays on this PC. WillowWallet doesn't sign in to your bank or send your data anywhere unless you turn on sync with your own server.").Also(t => t.Margin = new Thickness(0)));
+        privacy.Children.Add(Hint("Everything stays on this PC. LedgerHawk doesn't sign in to your bank or send your data anywhere unless you turn on sync with your own server.").Also(t => t.Margin = new Thickness(0)));
         _body.Children.Add(privacy);
 
         Footer("Let's get started", () => Show(Step.Accounts), canSkip: false, back: false);
@@ -502,7 +502,7 @@ public sealed class GetStarted : UserControl
     private void BuildIncome()
     {
         Title("What do you bring home?",
-            "Your paycheck after taxes. WillowWallet adds it to Transactions on payday (or asks how much, if it changes) and suggests budgets from it.");
+            "Your paycheck after taxes. LedgerHawk adds it to Transactions on payday (or asks how much, if it changes) and suggests budgets from it.");
 
         var form = new StackPanel();
         var row1 = Ui.Columns(1, 0.06, 1);
@@ -555,7 +555,7 @@ public sealed class GetStarted : UserControl
             amountLabel.Text = _payVaries ? "Typical amount (after taxes)" : "Each paycheck (after taxes)";
             day2Panel.Visibility = _payRepeats == IncomeSchedule.TwiceAMonth ? Visibility.Visible : Visibility.Collapsed;
             decimal monthly = PayMonthly();
-            estimate.Text = monthly > 0 ? $"About {Money.Format(monthly, cents: false)} a month." + (_payVaries ? " On each payday WillowWallet asks how much came in." : " Added to Transactions on each payday.") : "";
+            estimate.Text = monthly > 0 ? $"About {Money.Format(monthly, cents: false)} a month." + (_payVaries ? " On each payday LedgerHawk asks how much came in." : " Added to Transactions on each payday.") : "";
             explain.Text = _budgetMethod switch
             {
                 BudgetTemplateDialog.FiftyThirtyTwenty => "50% for needs (housing, bills, groceries, getting around), 30% for wants (eating out, shopping, fun) and 20% for savings and extra debt payments.",
@@ -703,7 +703,7 @@ public sealed class GetStarted : UserControl
     private void BuildBills()
     {
         Title("Bills that come around regularly",
-            "Tick the ones you pay and enter about how much and the day they're due. WillowWallet reminds you before each one. Loan and credit card payments come in the next step.");
+            "Tick the ones you pay and enter about how much and the day they're due. LedgerHawk reminds you before each one. Loan and credit card payments come in the next step.");
         if (_billRows.Count == 0)
             foreach (var (name, category, repeats) in BillPresets)
                 _billRows.Add(new BillRow { Name = name, Category = category, Repeats = repeats });
@@ -825,7 +825,7 @@ public sealed class GetStarted : UserControl
     private void BuildDebts()
     {
         Title("Loans and cards you're paying off",
-            "Student loans, car loans, credit card balances, medical bills, a mortgage. Each one's monthly payment becomes a recurring bill, so marking it paid lowers what you owe, and WillowWallet shows when you'll be debt-free.");
+            "Student loans, car loans, credit card balances, medical bills, a mortgage. Each one's monthly payment becomes a recurring bill, so marking it paid lowers what you owe, and LedgerHawk shows when you'll be debt-free.");
 
         var list = new StackPanel();
         var form = new StackPanel();
@@ -920,15 +920,15 @@ public sealed class GetStarted : UserControl
     private void BuildProtect()
     {
         Title("Keep it private",
-            "Add a PIN or password and WillowWallet asks for it when it opens. Your data is encrypted on this PC, so nobody can read the files without it.");
+            "Add a PIN or password and LedgerHawk asks for it when it opens. Your data is encrypted on this PC, so nobody can read the files without it.");
         var panel = new StackPanel();
         if (DataLock.IsEnabled)
         {
-            panel.Children.Add(Status("", "Protection is on", "WillowWallet asks for your PIN or password when it opens, and locks after a while away."));
+            panel.Children.Add(Status("", "Protection is on", "LedgerHawk asks for your PIN or password when it opens, and locks after a while away."));
         }
         else
         {
-            panel.Children.Add(Status("", "Not protected yet", "Anyone who can sign in to this PC can open WillowWallet."));
+            panel.Children.Add(Status("", "Not protected yet", "Anyone who can sign in to this PC can open LedgerHawk."));
             var on = PageKit.Primary("", "Add a PIN or password", (_, _) => { SettingsView.TurnOn(); Show(Step.Protect); });
             on.HorizontalAlignment = HorizontalAlignment.Left;
             on.Margin = new Thickness(0, 16, 0, 0);
@@ -964,7 +964,7 @@ public sealed class GetStarted : UserControl
         int bills = DataStore.Bills.Items.Count(b => !b.IsDone && !b.PaysDebt), debts = DataStore.Debts.Items.Count(d => !d.IsPaidOff);
         Title("You're all set", accounts + budgets + bills + debts == 0
             ? "You can add everything as you go. The Dashboard shows a checklist to help you get started."
-            : "Here's what WillowWallet knows so far. Everything can be changed from its page in the sidebar.");
+            : "Here's what LedgerHawk knows so far. Everything can be changed from its page in the sidebar.");
 
         var tiles = new System.Windows.Controls.Primitives.UniformGrid { Columns = 4, Margin = new Thickness(0, 0, -12, 18) };
         foreach (var (n, one, many, glyph) in new[] { (accounts, "account", "accounts", ""), (budgets, "budget", "budgets", ""), (bills, "bill", "bills", ""), (debts, "debt", "debts", "") })
@@ -980,7 +980,7 @@ public sealed class GetStarted : UserControl
         _body.Children.Add(PageKit.Section("What's next", 6).Also(t => t.Margin = new Thickness(2, 6, 0, 10)));
         var next = new StackPanel();
         next.Children.Add(NextRow("", "Import your transactions", "Download a statement (CSV, OFX or QFX) from your bank's website and bring it in.", "Import…", () => { Finish("transactions"); ImportDialog.Run(); }, true));
-        next.Children.Add(NextRow("", "Use it on your phone too", "Sync with WillowWallet for Android through your own WillowWallet Server.", "Set up sync", () => Finish("sync"), false));
+        next.Children.Add(NextRow("", "Use it on your phone too", "Sync with LedgerHawk for Android through your own LedgerHawk Server.", "Set up sync", () => Finish("sync"), false));
         next.Children.Add(NextRow("", "Save for something", "A vacation, an emergency fund, a new car: track your progress toward it.", "Add a goal", () => Finish("goals"), false));
         _body.Children.Add(Card(next));
 

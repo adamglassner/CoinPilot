@@ -97,7 +97,7 @@ public sealed class Account : RecordBase
     public DateTime BalanceDate { get; set; } = DateTime.Today;
     public bool IsClosed { get; set; }
 
-    // Credit cards (0 = not set). WillowWallet for Android uses the same fields.
+    // Credit cards (0 = not set). LedgerHawk for Android uses the same fields.
     public decimal CreditLimit { get; set; }
     /// <summary>The day of the month the statement closes.</summary>
     public int StatementDay { get; set; }

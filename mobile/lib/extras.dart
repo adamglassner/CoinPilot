@@ -9,7 +9,7 @@ import 'records.dart';
 import 'store.dart';
 
 // Batch 4: money owed to you, credit cards, runway, paycheck breakdown, no-spend days, taxes (mileage and
-// deductions), documents, the wishlist and gift plans. WillowWallet for Windows does the same (Data/Extras.cs).
+// deductions), documents, the wishlist and gift plans. LedgerHawk for Windows does the same (Data/Extras.cs).
 
 /// Categories that count as essentials for the emergency fund runway.
 const essentialCategories = ['Housing', 'Rent', 'Mortgage', 'Utilities', 'Groceries', 'Transportation', 'Insurance', 'Health', 'Healthcare', 'Medical', 'Childcare', 'Phone'];

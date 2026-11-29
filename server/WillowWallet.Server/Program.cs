@@ -3,7 +3,7 @@ using System.Text.Json.Serialization;
 using WillowWallet.Server;
 using WillowWallet.Sync;
 
-// WillowWallet sync server: the API the apps sync with (/api/v1) and a web panel to run it (/).
+// LedgerHawk sync server: the API the apps sync with (/api/v1) and a web panel to run it (/).
 
 // `--healthcheck`: used by Docker's HEALTHCHECK (the image has no curl). Exit 0 when the server answers.
 if (args.Contains("--healthcheck"))
@@ -148,7 +148,7 @@ if (admins.NeedsSetup() && !string.IsNullOrEmpty(config.BootstrapAdmin) && !stri
 
 app.Lifetime.ApplicationStarted.Register(() =>
 {
-    log.LogInformation("WillowWallet Server {Version} ({How}) — data in {Folder}", ServiceState.Version, config.HowItRuns, config.DataFolder);
+    log.LogInformation("LedgerHawk Server {Version} ({How}) — data in {Folder}", ServiceState.Version, config.HowItRuns, config.DataFolder);
     log.LogInformation("Web panel and sync: http://localhost:{Port}/{Https}", config.Port, config.HttpsPort is int p ? $" and https on port {p}" : "");
     if (admins.NeedsSetup()) log.LogWarning("No admin yet: open the web panel to create one");
 });

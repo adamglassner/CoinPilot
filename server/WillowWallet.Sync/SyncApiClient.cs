@@ -15,7 +15,7 @@ public sealed class SyncApiException(HttpStatusCode? status, string error, strin
     public bool IsAuthProblem => Status == HttpStatusCode.Unauthorized;
 }
 
-/// <summary>Talks to a WillowWallet sync server. Thread-safe; one per server.</summary>
+/// <summary>Talks to a LedgerHawk sync server. Thread-safe; one per server.</summary>
 public sealed class SyncApiClient : IDisposable
 {
     public static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web)

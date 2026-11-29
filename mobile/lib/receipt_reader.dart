@@ -17,7 +17,7 @@ class ReceiptGuess {
 
 /// Reads a receipt photo on the device (nothing is sent anywhere): Android uses Google's on-device text recognition,
 /// Linux uses Tesseract when it's installed. Mac shows the photo for you to type from.
-/// WillowWallet for Windows uses Windows' own text recognition and the same rules (Data/ReceiptReader.cs).
+/// LedgerHawk for Windows uses Windows' own text recognition and the same rules (Data/ReceiptReader.cs).
 class ReceiptReader {
   /// Whether this device can read receipts by itself.
   static Future<bool> available() async {

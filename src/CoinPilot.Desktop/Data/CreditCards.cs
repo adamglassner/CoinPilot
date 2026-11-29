@@ -1,7 +1,7 @@
 namespace CoinPilot.Data;
 
 // Bills charged to a credit card: they add to what you owe on the card, and leave your cash when the card is paid.
-// WillowWallet for Android, Mac and Linux does the same (mobile/lib/forecast.dart cardPaymentDate, extras.dart).
+// LedgerHawk for Android, Mac and Linux does the same (mobile/lib/forecast.dart cardPaymentDate, extras.dart).
 
 public static class CreditCards
 {

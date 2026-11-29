@@ -14,7 +14,7 @@ namespace CoinPilot.Views;
 public sealed class WhatsNewDialog : DialogShell
 {
     public WhatsNewDialog()
-        : base("What's new", $"WillowWallet {App.VersionText} for Windows. The newest changes first.", allowDelete: false, saveText: "Close", width: 640)
+        : base("What's new", $"LedgerHawk {App.VersionText} for Windows. The newest changes first.", allowDelete: false, saveText: "Close", width: 640)
     {
         HeaderGlyph = "";
         HideCancel();

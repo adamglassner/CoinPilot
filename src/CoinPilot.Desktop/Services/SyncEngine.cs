@@ -27,9 +27,9 @@ public sealed class SyncSettings
 }
 
 /// <summary>
-/// Keeps this PC's data in sync with a WillowWallet Server: sends local changes, applies changes from other devices
+/// Keeps this PC's data in sync with a LedgerHawk Server: sends local changes, applies changes from other devices
 /// (newest edit wins), and copies receipts and tax documents both ways. Everything is encrypted before it leaves the PC.
-/// Without a server WillowWallet works exactly as before, with everything saved on this PC.
+/// Without a server LedgerHawk works exactly as before, with everything saved on this PC.
 /// </summary>
 public static class SyncEngine
 {

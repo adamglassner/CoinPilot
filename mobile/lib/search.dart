@@ -3,7 +3,7 @@ import 'money.dart';
 
 /// A transaction search in plain words: "dining over $50 in october", "amazon under 20", "groceries 2025".
 /// Amounts ("over $50", "under 20", "> 100"), months, years, categories and accounts are understood; anything else is
-/// matched against the payee, category, account, note and tags. WillowWallet for Windows reads searches the same way.
+/// matched against the payee, category, account, note and tags. LedgerHawk for Windows reads searches the same way.
 class TxnQuery {
   TxnQuery._(this.text, this.minCents, this.maxCents, this.month, this.year, this.words);
 

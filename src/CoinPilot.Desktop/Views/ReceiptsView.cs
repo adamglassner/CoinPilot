@@ -27,7 +27,7 @@ public sealed class ReceiptsView : DataPage, ISearchablePage
         var shown = all.Where(t => t.Date.Year == Year && (q.Length == 0
             || t.Payee.Contains(q, StringComparison.OrdinalIgnoreCase) || t.Category.Contains(q, StringComparison.OrdinalIgnoreCase) || t.Note.Contains(q, StringComparison.OrdinalIgnoreCase))).ToList();
 
-        Add(PageKit.Header(Glyph, "Receipts", "Every receipt you've kept, by year. Scan one and WillowWallet reads the store, total and date for you.",
+        Add(PageKit.Header(Glyph, "Receipts", "Every receipt you've kept, by year. Scan one and LedgerHawk reads the store, total and date for you.",
             PageKit.ChoiceChips(years.Select(y => y.ToString()), Year.ToString(), pick => { Year = int.Parse(pick); Rebuild(); })));
 
         _searchBox = new TextBox { Text = _search, Width = 280, VerticalAlignment = VerticalAlignment.Center };

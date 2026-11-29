@@ -3,7 +3,7 @@ using System.IO;
 namespace CoinPilot.Data;
 
 /// <summary>
-/// Everything WillowWallet saves, kept on this PC in %AppData%\WillowWallet\data\ (one JSON file per kind of record,
+/// Everything LedgerHawk saves, kept on this PC in %AppData%\LedgerHawk\data\ (one JSON file per kind of record,
 /// plus receipts\ and taxes\ for attached files). When sync arrives these become the offline copy.
 /// </summary>
 public static class DataStore

@@ -13,7 +13,7 @@ import 'crypto.dart';
 
 enum SyncStatus { off, idle, syncing, offline, paused, signedOut, error }
 
-/// Keeps this phone's transactions and budgets in step with a WillowWallet Server, the same way
+/// Keeps this phone's transactions and budgets in step with a LedgerHawk Server, the same way
 /// the Windows app does: changes are sent end-to-end encrypted, newest edit wins, deletes are kept
 /// as tombstones. Without a server the app works exactly as before, with everything on the phone.
 ///
@@ -42,7 +42,7 @@ class SyncEngine extends ChangeNotifier {
   Map<String, dynamic> get _s => store.syncState;
   bool get isSetUp => (_s['url'] as String?)?.isNotEmpty == true;
   bool get isConnected => isSetUp && _key != null && _api?.token != null;
-  String get serverName => _s['serverName'] as String? ?? 'WillowWallet Server';
+  String get serverName => _s['serverName'] as String? ?? 'LedgerHawk Server';
   String get serverUrl => _s['url'] as String? ?? '';
   String get username => _s['username'] as String? ?? '';
   DateTime? get lastSync => DateTime.tryParse(_s['lastSync'] as String? ?? '');

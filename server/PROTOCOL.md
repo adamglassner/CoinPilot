@@ -1,6 +1,6 @@
-# WillowWallet sync protocol (version 1)
+# LedgerHawk sync protocol (version 1)
 
-How WillowWallet for Windows and WillowWallet for Android talk to WillowWallet Server. The reference code is
+How LedgerHawk for Windows and LedgerHawk for Android talk to LedgerHawk Server. The reference code is
 [`WillowWallet.Sync`](WillowWallet.Sync) (C#, used by the server and the Windows app) and
 [`mobile/lib/sync`](../mobile/lib/sync) (Dart). [`test-vectors.json`](test-vectors.json) has fixed inputs and outputs
 that both are tested against.
