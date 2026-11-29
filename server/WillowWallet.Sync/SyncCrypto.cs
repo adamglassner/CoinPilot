@@ -4,7 +4,7 @@ using System.Text;
 namespace WillowWallet.Sync;
 
 /// <summary>
-/// End-to-end encryption for WillowWallet sync (see server/PROTOCOL.md). The server only ever sees
+/// End-to-end encryption for LedgerHawk sync (see server/PROTOCOL.md). The server only ever sees
 /// <see cref="Credentials.AuthSecret"/> (to check a sign-in) and sealed data it can't open.
 /// </summary>
 public static class SyncCrypto

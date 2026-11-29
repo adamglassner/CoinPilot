@@ -23,7 +23,7 @@ public sealed class AccountDialog : DialogShell
 
     public AccountDialog(Account? existing, string? name = null)
         : base(existing == null ? "Add account" : "Edit account",
-               existing == null ? "Add a bank account, credit card or cash so WillowWallet can track its balance."
+               existing == null ? "Add a bank account, credit card or cash so LedgerHawk can track its balance."
                                 : "Change the details, or delete it. Its transactions are kept.",
                allowDelete: existing != null, saveText: existing == null ? "Add account" : "Save")
     {
@@ -424,7 +424,7 @@ public sealed class GoalDialog : DialogShell
     public GoalDialog(Goal? existing, bool fund = false)
         : base((existing?.IsFund ?? fund) ? (existing == null ? "New sinking fund" : "Edit sinking fund") : existing == null ? "New goal" : "Edit goal",
                (existing?.IsFund ?? fund)
-                   ? "For a cost that comes around again, like car registration or holidays. WillowWallet works out how much to set aside each month."
+                   ? "For a cost that comes around again, like car registration or holidays. LedgerHawk works out how much to set aside each month."
                    : existing == null ? "Something to save toward, like an emergency fund, a trip or a new car." : "Change the goal, or delete it.",
                allowDelete: existing != null, saveText: existing != null ? "Save" : fund ? "Create sinking fund" : "Create goal")
     {
@@ -434,7 +434,7 @@ public sealed class GoalDialog : DialogShell
         _amount = AddField(isFund ? "What it costs" : "Target amount", AmountBox(existing?.Target), required: true);
         _saved = AddField(isFund ? "Set aside so far" : "Saved so far", AmountBox(existing?.Saved), hint: "Leave empty if you're starting from zero.");
         _date = AddField(isFund ? "Next due" : "Target date", DateBox(_target.TargetDate), required: isFund,
-            hint: isFund ? null : "Optional. With a date, WillowWallet works out how much to save each month.");
+            hint: isFund ? null : "Optional. With a date, LedgerHawk works out how much to save each month.");
         if (isFund) _repeats = AddField("Comes around", Chips(FundSchedule.All, _target.Repeats));
         var accounts = DataStore.Accounts.Items.Where(a => !a.IsClosed && !a.IsLiability)
             .OrderBy(a => a.Type == AccountTypes.Savings ? 0 : 1).Select(a => a.Name).ToList();

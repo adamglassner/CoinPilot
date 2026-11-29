@@ -4,7 +4,7 @@ namespace CoinPilot.Data;
 
 /// <summary>
 /// Money that comes in regularly: a paycheck, a side job, benefits, child support. Either the same amount every time
-/// (added to Transactions automatically on payday, or confirmed with one click) or an amount that changes (WillowWallet
+/// (added to Transactions automatically on payday, or confirmed with one click) or an amount that changes (LedgerHawk
 /// asks how much on payday).
 /// </summary>
 public sealed class IncomeSource : RecordBase
@@ -12,7 +12,7 @@ public sealed class IncomeSource : RecordBase
     public string Name { get; set; } = "";
     /// <summary>The amount each time; with <see cref="Varies"/>, a typical amount (0 when unknown).</summary>
     public decimal Amount { get; set; }
-    /// <summary>The amount is different each time, so WillowWallet asks on payday.</summary>
+    /// <summary>The amount is different each time, so LedgerHawk asks on payday.</summary>
     public bool Varies { get; set; }
     /// <summary>Same amount every time: add it to Transactions on payday without asking.</summary>
     public bool AutoAdd { get; set; } = true;
@@ -31,7 +31,7 @@ public sealed class IncomeSource : RecordBase
     /// <summary>A one-time payment that has come in.</summary>
     [JsonIgnore] public bool IsDone => Repeats == IncomeSchedule.Once && LastReceived != null;
 
-    /// <summary>Payday has come and WillowWallet needs an answer (an amount, or a confirmation).</summary>
+    /// <summary>Payday has come and LedgerHawk needs an answer (an amount, or a confirmation).</summary>
     [JsonIgnore] public bool NeedsAsking => !IsDone && (Varies || !AutoAdd);
 }
 

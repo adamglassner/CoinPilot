@@ -1,4 +1,4 @@
-# WillowWallet Server with Docker Compose:  docker compose up -d   then open http://<this machine>:8484
+# LedgerHawk Server with Docker Compose:  docker compose up -d   then open http://<this machine>:8484
 services:
   willowwallet:
     image: ghcr.io/adamglassner/willowwallet-server:latest

@@ -54,7 +54,7 @@ class HomeScreen extends StatelessWidget {
                     child: FittedBox(
                       fit: BoxFit.scaleDown,
                       alignment: Alignment.centerLeft,
-                      child: Text('WillowWallet', maxLines: 1, softWrap: false, style: display(22, p.text, weight: FontWeight.w800)),
+                      child: Text('LedgerHawk', maxLines: 1, softWrap: false, style: display(22, p.text, weight: FontWeight.w800)),
                     ),
                   ),
                   const SizedBox(width: 8),
@@ -189,7 +189,7 @@ class _Welcome extends StatelessWidget {
     final store = StoreScope.read(context);
     return EmptyState(
       icon: Icons.waving_hand_outlined,
-      title: 'Welcome to WillowWallet',
+      title: 'Welcome to LedgerHawk',
       text: 'Add what you spend and earn, set a few budgets, and see what\'s left to spend this month. '
           'Everything stays on this $deviceWord.',
       actions: [

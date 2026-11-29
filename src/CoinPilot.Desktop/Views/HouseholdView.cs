@@ -17,7 +17,7 @@ public sealed class HouseholdView : DataPage
         {
             Add(PageKit.Header(Glyph, "Household", "Share spending with a partner or roommate."));
             Add(PageKit.Card(Ui.EmptyState(Glyph, "Set up your household",
-                "Add the people who share expenses. Each transaction then says who paid, and WillowWallet works out who owes whom. You both sign in to the same WillowWallet account on your own devices, so everything stays in sync.",
+                "Add the people who share expenses. Each transaction then says who paid, and LedgerHawk works out who owes whom. You both sign in to the same LedgerHawk account on your own devices, so everything stays in sync.",
                 "Set up", (_, _) => { if (HouseholdDialog.Edit()) Rebuild(); })));
             return;
         }

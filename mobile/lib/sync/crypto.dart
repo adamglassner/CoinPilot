@@ -5,7 +5,7 @@ import 'dart:typed_data';
 
 import 'package:cryptography/cryptography.dart';
 
-/// End-to-end encryption for WillowWallet sync, the same as the Windows app and server/PROTOCOL.md:
+/// End-to-end encryption for LedgerHawk sync, the same as the Windows app and server/PROTOCOL.md:
 /// password → PBKDF2-SHA256 → 32-byte auth secret (sent to the server) + 32-byte key-encryption key (stays here);
 /// a random data key sealed with AES-256-GCM; records and files sealed with the data key.
 class SyncCrypto {

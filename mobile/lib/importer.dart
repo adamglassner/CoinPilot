@@ -2,7 +2,7 @@ import 'finance.dart';
 import 'models.dart';
 import 'store.dart';
 
-// Reads bank and card statements the same way WillowWallet for Windows does (Data/Importer.cs):
+// Reads bank and card statements the same way LedgerHawk for Windows does (Data/Importer.cs):
 // CSV in any layout (with payment-app layouts recognized), OFX and QFX.
 
 class ImportedRow {
@@ -325,7 +325,7 @@ class Importer {
 }
 
 extension ImportMath on Store {
-  /// Marks rows already in WillowWallet (same bank id, or same date, amount and payee in that account).
+  /// Marks rows already in LedgerHawk (same bank id, or same date, amount and payee in that account).
   void markDuplicates(List<ImportedRow> rows, String account) {
     final existing = transactions.where((t) => t.account.toLowerCase() == account.toLowerCase()).toList();
     final ids = {for (final t in existing) if (t.importId.isNotEmpty) t.importId};

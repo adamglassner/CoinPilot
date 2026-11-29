@@ -220,7 +220,7 @@ public partial class BudgetsView : UserControl
     internal void SkipCut(CutSuggestion cut, DateTime? month)
     {
         SubscriptionCuts.Skip(cut.Key, month);
-        Toaster.Show(month is DateTime m ? $"Skipped {cut.Sub.Name} for {Money.MonthName(m)}." : $"WillowWallet won't suggest cutting {cut.Sub.Name} again.");
+        Toaster.Show(month is DateTime m ? $"Skipped {cut.Sub.Name} for {Money.MonthName(m)}." : $"LedgerHawk won't suggest cutting {cut.Sub.Name} again.");
         Refresh();
     }
 
@@ -229,7 +229,7 @@ public partial class BudgetsView : UserControl
         if (!ConfirmDialog.Ask($"Canceled {cut.Sub.Name}?",
                 cut.Sub.Bill != null
                     ? $"It's removed from your bills and won't be suggested again. Past charges stay in Transactions. That's {Money.Format(cut.YearlySaving, cents: false)} a year back in your pocket."
-                    : $"WillowWallet stops watching for its charges and won't suggest it again. Past charges stay in Transactions. That's {Money.Format(cut.YearlySaving, cents: false)} a year back in your pocket.",
+                    : $"LedgerHawk stops watching for its charges and won't suggest it again. Past charges stay in Transactions. That's {Money.Format(cut.YearlySaving, cents: false)} a year back in your pocket.",
                 "Yes, I canceled it")) return;
         SubscriptionCuts.MarkCanceled(cut.Sub);
         Toaster.Show($"Nice: {Money.Format(cut.MonthlySaving)} a month saved. You could lower your Subscriptions budget to match.");

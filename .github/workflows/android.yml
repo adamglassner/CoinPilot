@@ -1,6 +1,6 @@
 name: Android
 
-# WillowWallet for Android (formerly CoinPilot; Flutter, in mobile/).
+# LedgerHawk for Android (formerly CoinPilot; Flutter, in mobile/).
 # - Every push that touches mobile/ and manual runs: analyze, test, render screenshots, build the APK.
 # - Push to main with a pubspec version that has no android-v<version> release yet: publish that release with the APK.
 #   It is never marked "latest", so the Bytehawk Studio Launcher keeps installing the Windows app.
@@ -48,7 +48,7 @@ jobs:
           release=false
           if [ "$GITHUB_REF" = "refs/heads/main" ] && [ "$GITHUB_EVENT_NAME" = "push" ] && ! git rev-parse -q --verify "refs/tags/android-v$v" >/dev/null; then release=true; fi
           echo "release=$release" >> "$GITHUB_OUTPUT"
-          echo "WillowWallet for Android $v (release: $release)"
+          echo "LedgerHawk for Android $v (release: $release)"
           flutter --version
 
       - name: Create the Android project files
@@ -66,7 +66,7 @@ jobs:
       - name: Analyze
         run: flutter analyze --no-fatal-infos --no-fatal-warnings
 
-      - name: Start a WillowWallet Server for the sync tests
+      - name: Start a LedgerHawk Server for the sync tests
         working-directory: .
         run: |
           dotnet build server/WillowWallet.Server/WillowWallet.Server.csproj -c Release -o "$RUNNER_TEMP/ww-server" | tail -3
@@ -101,13 +101,13 @@ jobs:
           flutter build apk --release
           ls -la build/app/outputs/flutter-apk/
 
-      - name: Sign with the WillowWallet key
+      - name: Sign with the LedgerHawk key
         env:
           KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
           KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
         run: |
           apk=build/app/outputs/flutter-apk/app-release.apk
-          out=build/WillowWallet-Android-${{ steps.ver.outputs.version }}.apk
+          out=build/LedgerHawk-Android-${{ steps.ver.outputs.version }}.apk
           tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
           if [ -n "$KEYSTORE_B64" ]; then
             echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/coinpilot.jks"
@@ -136,19 +136,19 @@ jobs:
           script: |
             adb wait-for-device
             adb shell 'while [ "$(getprop sys.boot_completed)" != "1" ]; do sleep 2; done'
-            adb install -r build/WillowWallet-Android-${{ steps.ver.outputs.version }}.apk
+            adb install -r build/LedgerHawk-Android-${{ steps.ver.outputs.version }}.apk
             adb logcat -c
             adb shell am start -W -n com.bytehawkstudio.coinpilot/.MainActivity
             sleep 30
             adb logcat -d -b crash > "$RUNNER_TEMP/crash.txt" || true
             cat "$RUNNER_TEMP/crash.txt"
-            if grep -q "com.bytehawkstudio.coinpilot" "$RUNNER_TEMP/crash.txt"; then echo "::error::WillowWallet crashed on launch" && exit 1; fi
-            if adb shell pidof com.bytehawkstudio.coinpilot; then echo "WillowWallet started and is running"; else adb logcat -d | grep -iE "coinpilot|flutter|ActivityManager" | tail -80; echo "::error::WillowWallet isn't running 30 seconds after launch" && exit 1; fi
+            if grep -q "com.bytehawkstudio.coinpilot" "$RUNNER_TEMP/crash.txt"; then echo "::error::LedgerHawk crashed on launch" && exit 1; fi
+            if adb shell pidof com.bytehawkstudio.coinpilot; then echo "LedgerHawk started and is running"; else adb logcat -d | grep -iE "coinpilot|flutter|ActivityManager" | tail -80; echo "::error::LedgerHawk isn't running 30 seconds after launch" && exit 1; fi
 
       - uses: actions/upload-artifact@v4
         with:
-          name: WillowWallet-Android-${{ steps.ver.outputs.version }}
-          path: mobile/build/WillowWallet-Android-*.apk
+          name: LedgerHawk-Android-${{ steps.ver.outputs.version }}
+          path: mobile/build/LedgerHawk-Android-*.apk
 
       - name: Publish the Android release
         if: steps.ver.outputs.release == 'true'
@@ -156,7 +156,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           v=${{ steps.ver.outputs.version }}
-          gh release create "android-v$v" "build/WillowWallet-Android-$v.apk" \
+          gh release create "android-v$v" "build/LedgerHawk-Android-$v.apk" \
             --target "$GITHUB_SHA" --latest=false \
-            --title "WillowWallet for Android $v" \
-            --notes "WillowWallet for Android $v. Download **WillowWallet-Android-$v.apk** on your phone and open it to install (allow installs from your browser or Files app when Android asks). Your data is saved on your phone, and can sync with WillowWallet for Windows through your own WillowWallet Server (Settings → Sync). See [CHANGELOG](https://github.com/${{ github.repository }}/blob/main/mobile/CHANGELOG.md)."
+            --title "LedgerHawk for Android $v" \
+            --notes "LedgerHawk for Android $v. Download **LedgerHawk-Android-$v.apk** on your phone and open it to install (allow installs from your browser or Files app when Android asks). Your data is saved on your phone, and can sync with LedgerHawk for Windows through your own LedgerHawk Server (Settings → Sync). See [CHANGELOG](https://github.com/${{ github.repository }}/blob/main/mobile/CHANGELOG.md)."

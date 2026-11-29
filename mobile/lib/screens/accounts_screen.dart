@@ -77,7 +77,7 @@ class _AccountsScreenState extends State<AccountsScreen> {
           EmptyState(
             icon: Icons.account_balance_outlined,
             title: 'Add your accounts',
-            text: 'Checking, savings, credit cards, cash and payment apps like PayPal or Venmo. WillowWallet keeps each balance up to date from your transactions.',
+            text: 'Checking, savings, credit cards, cash and payment apps like PayPal or Venmo. LedgerHawk keeps each balance up to date from your transactions.',
             actions: [
               SizedBox(width: double.infinity, child: FilledButton.icon(onPressed: () => showAccountSheet(context), icon: const Icon(Icons.add_rounded), label: const Text('Add an account'))),
             ],

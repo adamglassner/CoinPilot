@@ -5,7 +5,7 @@ import 'models.dart' show newId;
 // Records the Windows app has that this app now edits too: accounts, debts, bills, goals, categories, rules, income
 // and tax documents, plus the two synced settings files (preferences and the debt plan).
 //
-// Each one wraps the record's JSON exactly as WillowWallet for Windows saves it (same field names, amounts as decimal
+// Each one wraps the record's JSON exactly as LedgerHawk for Windows saves it (same field names, amounts as decimal
 // numbers, dates as "2026-11-16T00:00:00"), so fields this app doesn't know about are never lost.
 
 String _two(int n) => n.toString().padLeft(2, '0');
@@ -401,7 +401,7 @@ class IncomeSource extends Rec {
 
   bool get isDone => repeats == IncomeSchedule.once && lastReceived != null;
 
-  /// Payday has come and WillowWallet needs an answer (an amount, or a confirmation).
+  /// Payday has come and LedgerHawk needs an answer (an amount, or a confirmation).
   bool get needsAsking => !isDone && (varies || !autoAdd);
 }
 

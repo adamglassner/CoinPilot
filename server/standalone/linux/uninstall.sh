@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Removes WillowWallet Server. Your data in /var/lib/willowwallet-server is kept unless you add --delete-data.
+# Removes LedgerHawk Server. Your data in /var/lib/willowwallet-server is kept unless you add --delete-data.
 #   sudo willowwallet-server-uninstall  (or sudo ./uninstall.sh from the download)
 #   sudo ./uninstall.sh                 remove the server, keep the data
 #   sudo ./uninstall.sh --delete-data   remove the server and every account and synced record on it
@@ -15,7 +15,7 @@ rm -f /usr/local/sbin/willowwallet-server-uninstall
 if $purge; then
   rm -rf /var/lib/willowwallet-server
   userdel willowwallet 2>/dev/null || true
-  echo "WillowWallet Server and its data were removed."
+  echo "LedgerHawk Server and its data were removed."
 else
-  echo "WillowWallet Server removed. Data kept in /var/lib/willowwallet-server (run with --delete-data to remove it too)."
+  echo "LedgerHawk Server removed. Data kept in /var/lib/willowwallet-server (run with --delete-data to remove it too)."
 fi

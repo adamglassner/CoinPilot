@@ -24,8 +24,8 @@ class HomeScreenWidget {
 
   /// What the widget shows (label, big number, line under it).
   static (String, String, String) content(Store store, DateTime now) {
-    if (store.settings.isLocked) return ('WillowWallet', 'Locked', 'Open to see your numbers');
-    if (store.isEmpty) return ('WillowWallet', '—', 'Open WillowWallet to set up');
+    if (store.settings.isLocked) return ('LedgerHawk', 'Locked', 'Open to see your numbers');
+    if (store.isEmpty) return ('LedgerHawk', '—', 'Open LedgerHawk to set up');
     final month = store.budgetMonth(now);
     final left = store.leftToSpend(month);
     final f = store.forecast(now);

@@ -13,7 +13,7 @@ import 'store.dart';
 // debt payments and money set aside for goals and sinking funds. The result is a balance for every day up to the end
 // of the month (or 30, 60 or 90 days), with a likely range, the lowest point, and what moves the number most.
 //
-// WillowWallet for Windows does exactly the same math (Data/Forecast.cs); the tests on both sides use the same example.
+// LedgerHawk for Windows does exactly the same math (Data/Forecast.cs); the tests on both sides use the same example.
 
 /// Something that changes the balance on a day.
 class ForecastEvent {

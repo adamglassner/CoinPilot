@@ -13,7 +13,7 @@ import '../sync/scope.dart';
 import '../theme.dart';
 import '../widgets.dart';
 
-/// Settings → Sync: connect to a WillowWallet Server, or see how syncing is going.
+/// Settings → Sync: connect to a LedgerHawk Server, or see how syncing is going.
 class SyncScreen extends StatelessWidget {
   const SyncScreen({super.key});
 
@@ -273,7 +273,7 @@ class _Intro extends StatelessWidget {
               children: [
                 Text('Your budget on every device', style: display(17, p.heroText)),
                 const SizedBox(height: 4),
-                Text('Sync with WillowWallet for Windows through your own WillowWallet Server. Optional: without it, everything stays on this $deviceWord.',
+                Text('Sync with LedgerHawk for Windows through your own LedgerHawk Server. Optional: without it, everything stays on this $deviceWord.',
                     style: TextStyle(fontSize: 13, height: 1.35, color: p.heroMuted)),
               ],
             ),

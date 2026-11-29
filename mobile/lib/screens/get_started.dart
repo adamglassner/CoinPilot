@@ -13,7 +13,7 @@ import 'debts_screen.dart';
 import 'settings_screen.dart' show restoreBackup;
 
 /// The first-run setup, one step per screen: accounts, income (and budgets), regular bills, loans and cards.
-/// Shown the first time WillowWallet opens with no data, and from Settings → Run Get started again.
+/// Shown the first time LedgerHawk opens with no data, and from Settings → Run Get started again.
 class GetStartedScreen extends StatefulWidget {
   const GetStartedScreen({super.key, this.again = false, this.onDone});
 
@@ -248,13 +248,13 @@ class _GetStartedScreenState extends State<GetStartedScreen> {
       const SizedBox(height: 20),
       const Center(child: CoinLogo(size: 76)),
       const SizedBox(height: 18),
-      Text('Welcome to WillowWallet', textAlign: TextAlign.center, style: display(28, p.text, weight: FontWeight.w800)),
+      Text('Welcome to LedgerHawk', textAlign: TextAlign.center, style: display(28, p.text, weight: FontWeight.w800)),
       const SizedBox(height: 8),
       Text('Budgets, bills, debts and goals, private on your phone. Let\'s set it up.',
           textAlign: TextAlign.center, style: TextStyle(fontSize: 15, color: p.muted, height: 1.4)),
       const SizedBox(height: 28),
       choice(Icons.checklist_rounded, 'Set up step by step', 'About 3 minutes: accounts, income and budgets, bills, and debts.', () => setState(() => _step = 1), main: true),
-      choice(Icons.settings_backup_restore_rounded, 'Restore a backup', 'From WillowWallet for Windows or another phone.', () async {
+      choice(Icons.settings_backup_restore_rounded, 'Restore a backup', 'From LedgerHawk for Windows or another phone.', () async {
         await restoreBackup(context);
         if (mounted && !store.isEmpty) _finish();
       }),
@@ -279,7 +279,7 @@ class _GetStartedScreenState extends State<GetStartedScreen> {
       for (final (n, c) in AccountTypes.paymentApps) (n, AccountTypes.paymentApp, c),
     ];
     return [
-      _title('Your accounts', 'Where your money is: bank accounts, cards, cash and payment apps. Add a balance and WillowWallet keeps it up to date.', Icons.account_balance_outlined),
+      _title('Your accounts', 'Where your money is: bank accounts, cards, cash and payment apps. Add a balance and LedgerHawk keeps it up to date.', Icons.account_balance_outlined),
       const FieldLabel('Tap to add'),
       Wrap(
         spacing: 8,
@@ -318,7 +318,7 @@ class _GetStartedScreenState extends State<GetStartedScreen> {
 
   List<Widget> _income(BuildContext context) {
     return [
-      _title('Income and budgets', 'Your paycheck after taxes. WillowWallet adds it on payday (or asks how much, if it changes) and can set budgets from it.', Icons.payments_outlined),
+      _title('Income and budgets', 'Your paycheck after taxes. LedgerHawk adds it on payday (or asks how much, if it changes) and can set budgets from it.', Icons.payments_outlined),
       const FieldLabel('Take-home pay'),
       MoneyField(controller: _pay, onChanged: (_) => setState(() {})),
       const SizedBox(height: 12),

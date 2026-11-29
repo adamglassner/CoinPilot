@@ -26,7 +26,7 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
     final cats = store.allCategories(income: income);
     return SubPage(
       title: 'Categories',
-      subtitle: 'Shared with WillowWallet on your PC when you sync.',
+      subtitle: 'Shared with LedgerHawk on your PC when you sync.',
       fab: () => _tab == 2 ? showSheet<void>(context, const RuleSheet()) : _add(context, store, income),
       fabLabel: _tab == 2 ? 'Add rule' : 'Add category',
       children: [

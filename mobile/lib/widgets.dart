@@ -7,14 +7,14 @@ import 'money.dart';
 import 'store.dart';
 import 'theme.dart';
 
-/// The WillowWallet coin.
+/// The LedgerHawk coin.
 class CoinLogo extends StatelessWidget {
   const CoinLogo({super.key, this.size = 30});
   final double size;
 
   @override
   Widget build(BuildContext context) => Image.asset('assets/coinpilot.png',
-      width: size, height: size, filterQuality: FilterQuality.medium, semanticLabel: 'WillowWallet');
+      width: size, height: size, filterQuality: FilterQuality.medium, semanticLabel: 'LedgerHawk');
 }
 
 /// A white (or dark) rounded card with a hairline border.

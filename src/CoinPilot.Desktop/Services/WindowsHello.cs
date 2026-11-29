@@ -9,7 +9,7 @@ namespace CoinPilot.Services;
 /// Unlocking with Windows Hello (fingerprint, face or the Windows PIN) when PIN/password protection is on.
 ///
 /// Turning it on keeps a copy of the data key on this PC, protected for your Windows account (DPAPI), in
-/// %AppData%\WillowWallet\hello.bin. It's only used after Windows Hello confirms it's you. It's not part of the data
+/// %AppData%\LedgerHawk\hello.bin. It's only used after Windows Hello confirms it's you. It's not part of the data
 /// folder, so it's never in a backup and never synced; your PIN or password and recovery key still work as before.
 /// </summary>
 public static class WindowsHello
@@ -51,14 +51,14 @@ public static class WindowsHello
         }
     }
 
-    /// <summary>Turns it on (WillowWallet must be unlocked). Returns null, or why it couldn't.</summary>
+    /// <summary>Turns it on (LedgerHawk must be unlocked). Returns null, or why it couldn't.</summary>
     public static async Task<string?> TurnOnAsync()
     {
         if (!DataLock.IsEnabled) return "Turn on a PIN or password first.";
         var key = DataLock.CopyKey();
-        if (key == null) return "Unlock WillowWallet first.";
+        if (key == null) return "Unlock LedgerHawk first.";
         if (!await IsAvailableAsync()) return "Windows Hello isn't set up on this PC. Set it up in Windows Settings → Accounts → Sign-in options.";
-        var problem = await VerifyAsync("Turn on Windows Hello for WillowWallet");
+        var problem = await VerifyAsync("Turn on Windows Hello for LedgerHawk");
         if (problem != null) return problem;
         try
         {
@@ -86,8 +86,8 @@ public static class WindowsHello
     /// <summary>Unlocks with Windows Hello. Returns null when unlocked, or a message.</summary>
     public static async Task<string?> UnlockAsync()
     {
-        if (!IsOn) return "Windows Hello isn't turned on for WillowWallet.";
-        var problem = await VerifyAsync("Unlock WillowWallet");
+        if (!IsOn) return "Windows Hello isn't turned on for LedgerHawk.";
+        var problem = await VerifyAsync("Unlock LedgerHawk");
         if (problem != null) return problem;
         byte[] key;
         try

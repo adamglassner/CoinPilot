@@ -1,6 +1,6 @@
-# WillowWallet for Android
+# LedgerHawk for Android
 
-Budgets and spending on your phone. Flutter, Android 7+ (API 24). Made by Bytehawk Studio. Formerly CoinPilot.
+Budgets and spending on your phone. Flutter, Android 7+ (API 24). Made by Bytehawk Studio. Formerly WillowWallet (and CoinPilot).
 
 | Screen | What it does |
 | --- | --- |
@@ -9,7 +9,7 @@ Budgets and spending on your phone. Flutter, Android 7+ (API 24). Made by Byteha
 | **Budgets** | A monthly limit per category with progress (amber near the limit, red over), totals, and spending that isn't budgeted yet ("Budget it"). New budgets suggest an amount from your last three months. |
 | **Settings** | Auto / Light / Dark, the eight color themes from the Windows app, currency, sample data, erase everything. |
 
-The **+** button adds spending or income from anywhere. WillowWallet remembers the category you use for each payee.
+The **+** button adds spending or income from anywhere. LedgerHawk remembers the category you use for each payee.
 
 ## Your data
 
@@ -19,7 +19,7 @@ the PC it doesn't show (splits, tags, receipts…). Uninstalling the app deletes
 
 ## Sync
 
-**Settings → Sync** connects to a [WillowWallet Server](../server/README.md) to sync with WillowWallet for Windows.
+**Settings → Sync** connects to a [LedgerHawk Server](../server/README.md) to sync with LedgerHawk for Windows.
 Transactions and budgets sync both ways; accounts and categories come from the PC. Records are encrypted on the phone
 (PBKDF2 + AES-256-GCM, the same as the Windows app, in [`lib/sync`](lib/sync)) before they're sent. The sync state
 (server, session and the data key) is kept in the same private file. Tests in `test/sync_test.dart` check the
@@ -28,7 +28,7 @@ two phones against a real server (CI starts one).
 
 ## Install
 
-Download `WillowWallet-Android-<version>.apk` from the newest **android-v…** release on your phone and open it. Android
+Download `LedgerHawk-Android-<version>.apk` from the newest **android-v…** release on your phone and open it. Android
 asks you to allow installs from your browser or Files app the first time.
 
 ## Building

@@ -339,7 +339,7 @@ class _CutRow extends StatelessWidget {
                     toast(context, 'Skipped $name for ${store.monthName(month)}.');
                   } else {
                     store.skipCut(c.key, null);
-                    toast(context, 'WillowWallet won\'t suggest cutting $name again.');
+                    toast(context, 'LedgerHawk won\'t suggest cutting $name again.');
                   }
                 },
                 itemBuilder: (_) => [
@@ -362,7 +362,7 @@ class _CutRow extends StatelessWidget {
                       title: 'Canceled $name?',
                       message: c.sub.bill != null
                           ? 'It\'s removed from your bills and won\'t be suggested again. Past charges stay in Transactions. That\'s ${Money.format(c.yearlySaving, whole: true)} a year back in your pocket.'
-                          : 'WillowWallet stops watching for its charges and won\'t suggest it again. That\'s ${Money.format(c.yearlySaving, whole: true)} a year back in your pocket.',
+                          : 'LedgerHawk stops watching for its charges and won\'t suggest it again. That\'s ${Money.format(c.yearlySaving, whole: true)} a year back in your pocket.',
                       confirmText: 'Yes, I canceled it');
                   if (!ok || !context.mounted) return;
                   store.markCanceled(c.sub);

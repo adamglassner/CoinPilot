@@ -18,13 +18,13 @@ import 'package:coinpilot/version.dart';
 import 'package:cryptography/cryptography.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-/// The money rules shared with WillowWallet for Windows: bills, debts, goals, income, subscriptions, budgets,
+/// The money rules shared with LedgerHawk for Windows: bills, debts, goals, income, subscriptions, budgets,
 /// reports, importing, backups and updates.
 void main() {
   setUp(() => Money.currency = currencies.first);
   final today = dayOnly(DateTime.now());
 
-  test('one version number: pubspec.yaml, the app, WillowWallet for Windows and the server', () {
+  test('one version number: pubspec.yaml, the app, LedgerHawk for Windows and the server', () {
     final pub = File('pubspec.yaml').readAsStringSync();
     expect(RegExp(r'^version: ([0-9.]+)', multiLine: true).firstMatch(pub)!.group(1), appVersion);
     String csproj(String path) => RegExp(r'<Version>([0-9.]+)</Version>').firstMatch(File(path).readAsStringSync())!.group(1)!;
@@ -327,7 +327,7 @@ void main() {
     });
   });
 
-  group('Backups (the same .zip as WillowWallet for Windows)', () {
+  group('Backups (the same .zip as LedgerHawk for Windows)', () {
     test('a backup made here restores here', () async {
       final a = Store.memory()..loadSample(now: today);
       a.updatePrefs((p) => p.monthStartDay = 5);
@@ -412,10 +412,10 @@ void main() {
   group('Updates from GitHub', () {
     test('picks the newest Android release with an APK', () {
       final releases = [
-        {'tag_name': 'v1.5.0', 'draft': false, 'prerelease': false, 'assets': [{'name': 'WillowWallet-1.5.0-Setup.exe'}]},
+        {'tag_name': 'v1.5.0', 'draft': false, 'prerelease': false, 'assets': [{'name': 'LedgerHawk-1.5.0-Setup.exe'}]},
         {
           'tag_name': 'android-v0.4.1', 'draft': false, 'prerelease': false, 'html_url': 'https://github.com/x/y/releases/tag/android-v0.4.1',
-          'assets': [{'name': 'WillowWallet-Android-0.4.1.apk', 'browser_download_url': 'https://example.com/a.apk', 'size': 1000}],
+          'assets': [{'name': 'LedgerHawk-Android-0.4.1.apk', 'browser_download_url': 'https://example.com/a.apk', 'size': 1000}],
         },
         {'tag_name': 'android-v0.10.0', 'draft': true, 'prerelease': false, 'assets': []},
         {'tag_name': 'android-v0.2.0', 'draft': false, 'prerelease': false, 'assets': [{'name': 'x.apk', 'browser_download_url': 'u'}]},
@@ -430,13 +430,13 @@ void main() {
 
     test('Mac and Linux take the Windows release (v…) and their own file', () {
       final releases = [
-        {'tag_name': 'android-v1.7.0', 'draft': false, 'prerelease': false, 'assets': [{'name': 'WillowWallet-Android-1.7.0.apk', 'browser_download_url': 'a'}]},
+        {'tag_name': 'android-v1.7.0', 'draft': false, 'prerelease': false, 'assets': [{'name': 'LedgerHawk-Android-1.7.0.apk', 'browser_download_url': 'a'}]},
         {
           'tag_name': 'v1.7.0', 'draft': false, 'prerelease': false,
           'assets': [
-            {'name': 'WillowWallet-1.7.0-Setup.exe', 'browser_download_url': 'w'},
-            {'name': 'WillowWallet-1.7.0-macOS.dmg', 'browser_download_url': 'm'},
-            {'name': 'WillowWallet-1.7.0-x86_64.AppImage', 'browser_download_url': 'l'},
+            {'name': 'LedgerHawk-1.7.0-Setup.exe', 'browser_download_url': 'w'},
+            {'name': 'LedgerHawk-1.7.0-macOS.dmg', 'browser_download_url': 'm'},
+            {'name': 'LedgerHawk-1.7.0-x86_64.AppImage', 'browser_download_url': 'l'},
           ],
         },
       ];

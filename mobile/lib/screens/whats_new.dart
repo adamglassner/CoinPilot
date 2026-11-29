@@ -43,9 +43,9 @@ Future<void> showWhatsNew(BuildContext context) async {
   if (!context.mounted) return;
   final releases = parseChangelog(text);
   if (isDesktop) {
-    await showSheet<void>(context, SheetFrame(title: 'What\'s new', subtitle: 'WillowWallet $appVersion for $hostName. The newest changes first.', children: [_Body(releases)]));
+    await showSheet<void>(context, SheetFrame(title: 'What\'s new', subtitle: 'LedgerHawk $appVersion for $hostName. The newest changes first.', children: [_Body(releases)]));
   } else {
-    await pushPage<void>(context, SubPage(title: 'What\'s new', subtitle: 'WillowWallet $appVersion for $hostName. The newest changes first.', children: [_Body(releases)]));
+    await pushPage<void>(context, SubPage(title: 'What\'s new', subtitle: 'LedgerHawk $appVersion for $hostName. The newest changes first.', children: [_Body(releases)]));
   }
 }
 

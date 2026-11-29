@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.7.2 — 2026-11-29
+
+- **WillowWallet is now LedgerHawk**, to match the other Bytehawk Studio apps. It's the same app with all your data:
+  your budgets, accounts, settings, PIN, Windows Hello and sync carry over by themselves. The program is now
+  LedgerHawk.exe, and the Start Menu and desktop shortcuts are renamed. If "Run in the background" is on, it keeps
+  starting with Windows under the new name.
+- The sync server is now **LedgerHawk Server**. Your existing WillowWallet Server keeps working; no need to change it.
+
 ## 1.7.1 — 2026-11-17
 
 - Keeps WillowWallet for Windows on the same version as the Android fix (1.7.0 didn't start on Android). Nothing

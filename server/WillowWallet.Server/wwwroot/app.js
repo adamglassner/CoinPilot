@@ -1,4 +1,4 @@
-// WillowWallet Server web panel. Plain JavaScript, no build step.
+// LedgerHawk Server web panel. Plain JavaScript, no build step.
 import { ICONS } from './icons.js';
 
 const $app = document.getElementById('app');
@@ -102,14 +102,14 @@ function authPage(setup) {
   clearInterval(state.timer);
   $app.innerHTML = `<div class="auth"><form class="card" autocomplete="on">
     <img class="logo" src="logo.png" alt="">
-    <h1>${setup ? 'Set up your server' : 'WillowWallet Server'}</h1>
-    <p class="lead">${setup ? 'Create the admin account for this web panel. It\'s separate from the WillowWallet accounts people sync with.' : 'Sign in to manage your sync server.'}</p>
+    <h1>${setup ? 'Set up your server' : 'LedgerHawk Server'}</h1>
+    <p class="lead">${setup ? 'Create the admin account for this web panel. It\'s separate from the LedgerHawk accounts people sync with.' : 'Sign in to manage your sync server.'}</p>
     <div class="field"><label for="u">Admin name</label><input class="input" id="u" name="username" autocomplete="username" required minlength="3" value="${setup ? 'admin' : ''}"></div>
     <div class="field"><label for="p">Password</label><input class="input" id="p" name="password" type="password" autocomplete="${setup ? 'new-password' : 'current-password'}" required ${setup ? 'minlength="10"' : ''}>
       ${setup ? '<span class="hint">At least 10 characters.</span>' : ''}</div>
     <div class="error-text" hidden></div>
     <button class="btn primary" style="width:100%;height:46px">${setup ? 'Create admin and continue' : 'Sign in'}</button>
-    <p class="muted small" style="text-align:center;margin:18px 0 0">WillowWallet Server ${esc(state.version)} · Bytehawk Studio</p>
+    <p class="muted small" style="text-align:center;margin:18px 0 0">LedgerHawk Server ${esc(state.version)} · Bytehawk Studio</p>
   </form></div>`;
   const form = $app.querySelector('form');
   form.querySelector(setup ? '#p' : '#u').focus();
@@ -140,7 +140,7 @@ function shell(content) {
   const running = o ? o.running : true;
   return `<div class="shell">
     <nav class="sidebar" aria-label="Main">
-      <div class="brand"><img src="logo.png" alt=""><div><b>WillowWallet</b><span>Sync server</span></div></div>
+      <div class="brand"><img src="logo.png" alt=""><div><b>LedgerHawk</b><span>Sync server</span></div></div>
       ${PAGES.map(([id, label, ic]) => `<button class="nav ${state.page === id ? 'active' : ''}" data-page="${id}" ${state.page === id ? 'aria-current="page"' : ''}>
         ${icon(state.page === id ? ic + '-fill' : ic)}<span>${label}</span>${id === 'users' && o ? `<span class="count">${o.users}</span>` : ''}</button>`).join('')}
       <div class="spacer"></div>
@@ -201,7 +201,7 @@ async function overviewPage() {
   try { o = state.overview = await api('/overview'); } catch { return; }
   const address = location.origin;
   paint(`
-    <div class="page-head"><div class="grow"><h1>${esc(o.serverName)}</h1><p>Your WillowWallet sync server at a glance.</p></div></div>
+    <div class="page-head"><div class="grow"><h1>${esc(o.serverName)}</h1><p>Your LedgerHawk sync server at a glance.</p></div></div>
     <div class="grid">
       <section class="card hero ${o.running ? '' : 'stopped'}">
         <div class="grow">
@@ -228,7 +228,7 @@ async function overviewPage() {
         </section>
         <section class="card">
           <div class="card-head"><h2>Connect an app</h2></div>
-          <p class="muted small" style="margin:0 0 12px">In WillowWallet, open <b>Sync &amp; Devices</b> on Windows or <b>Settings → Sync</b> on Android, and enter this address:</p>
+          <p class="muted small" style="margin:0 0 12px">In LedgerHawk, open <b>Sync &amp; Devices</b> on Windows or <b>Settings → Sync</b> on Android, and enter this address:</p>
           <div class="copy-box"><code>${esc(address)}</code><button class="btn sm" data-copy="${esc(address)}">${icon('copy', 'sm')}Copy</button></div>
           <p class="muted small" style="margin:12px 0 0">${o.openSignup ? 'Anyone who can reach this server can create an account.' : 'New people need an <a href="#invites" data-goto="invites">invite code</a>.'}
             On other devices, use this computer's network address instead of “localhost”.</p>
@@ -467,7 +467,7 @@ async function settingsPage() {
         <a class="btn" href="/admin/api/backup" download>${icon('arrow-download')}Download database backup</a>
       </section>
       <section class="card"><div class="card-head"><h2>About</h2></div>
-        <dl class="kv"><dt>Version</dt><dd>WillowWallet Server ${esc(o.version)}</dd><dt>Runs as</dt><dd>${esc(o.runsAs)}</dd><dt>Runtime</dt><dd>${esc(o.runtime)}</dd><dt>Made by</dt><dd>Bytehawk Studio</dd></dl>
+        <dl class="kv"><dt>Version</dt><dd>LedgerHawk Server ${esc(o.version)}</dd><dt>Runs as</dt><dd>${esc(o.runsAs)}</dd><dt>Runtime</dt><dd>${esc(o.runtime)}</dd><dt>Made by</dt><dd>Bytehawk Studio</dd></dl>
         <p class="muted small" style="margin-bottom:0">Data people sync is end-to-end encrypted on their devices: the server stores it but can't read it.</p>
       </section>
     </div>`, () => {
@@ -524,7 +524,7 @@ async function start() {
     if (PAGES.some(([id]) => id === hash)) state.page = hash;
     render();
   } catch {
-    $app.innerHTML = '<div class="auth"><div class="card"><h1>Can\'t reach the server</h1><p class="lead">Check that WillowWallet Server is running, then reload this page.</p></div></div>';
+    $app.innerHTML = '<div class="auth"><div class="card"><h1>Can\'t reach the server</h1><p class="lead">Check that LedgerHawk Server is running, then reload this page.</p></div></div>';
   }
 }
 

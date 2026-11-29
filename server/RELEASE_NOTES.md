@@ -1,13 +1,21 @@
-Your own sync server for WillowWallet: keeps WillowWallet for Windows, Mac, Linux and Android in step, with an account for each person and a web panel to run it. Data is end-to-end encrypted: devices lock it with your password before sending, so the server can't read it. See [server/README.md](https://github.com/adamglassner/coinpilot/blob/main/server/README.md) for setup.
+Your own sync server for LedgerHawk: keeps LedgerHawk for Windows, Mac, Linux and Android in step, with an account for each person and a web panel to run it. Data is end-to-end encrypted: devices lock it with your password before sending, so the server can't read it. See [server/README.md](https://github.com/adamglassner/coinpilot/blob/main/server/README.md) for setup.
 
 **Downloads**
 
-- **WillowWalletServer-<version>-Setup.exe**: Windows installer. Installs a Windows service, can open the firewall for your home network, and opens the web panel.
-- **WillowWalletServer-<version>-win-x64.zip**: Windows without installing. Run `Start-WillowWallet-Server.cmd`.
-- **WillowWalletServer-<version>-linux-x64.tar.gz** / **linux-arm64.tar.gz**: Linux and Raspberry Pi. `sudo ./install.sh` sets up a systemd service.
+- **LedgerHawkServer-<version>-Setup.exe**: Windows installer. Installs a Windows service, can open the firewall for your home network, and opens the web panel.
+- **LedgerHawkServer-<version>-win-x64.zip**: Windows without installing. Run `Start-LedgerHawk-Server.cmd`.
+- **LedgerHawkServer-<version>-linux-x64.tar.gz** / **linux-arm64.tar.gz**: Linux and Raspberry Pi. `sudo ./install.sh` sets up a systemd service.
 - **Docker**: `docker run -d --name willowwallet --restart unless-stopped -p 8484:8484 -v willowwallet-data:/data ghcr.io/adamglassner/willowwallet-server:latest`
 
+(The Docker image, service and data folder names still say willowwallet, so existing servers update in place.)
+
 Then open `http://<server>:8484` to create the admin account, and make an invite for each person.
+
+**What's new in 1.7.2**
+
+- **WillowWallet Server is now LedgerHawk Server**, to match the LedgerHawk apps. Updating keeps everything: the same
+  Windows service, data folder, Linux service and Docker image, so your accounts, devices and data are untouched.
+  The download files, the web panel and the shortcuts use the new name.
 
 **What's new in 1.7.1**
 

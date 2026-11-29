@@ -31,7 +31,7 @@ class GoalsScreen extends StatelessWidget {
           EmptyState(
             icon: Icons.flag_outlined,
             title: 'No goals yet',
-            text: 'Set a target (and a date if you like). WillowWallet shows how much to put away each month.',
+            text: 'Set a target (and a date if you like). LedgerHawk shows how much to put away each month.',
             actions: [
               SizedBox(width: double.infinity, child: FilledButton.icon(onPressed: () => showGoalSheet(context), icon: const Icon(Icons.add_rounded), label: const Text('New goal'))),
               const SizedBox(height: 8),
@@ -365,7 +365,7 @@ class _GoalSheetState extends State<GoalSheet> {
     final fund = _g.isFund;
     return SheetFrame(
       title: fund ? (isNew ? 'New sinking fund' : 'Edit sinking fund') : (isNew ? 'New goal' : 'Edit goal'),
-      subtitle: fund && isNew ? 'For a cost that comes around again. WillowWallet works out how much to set aside each month.' : null,
+      subtitle: fund && isNew ? 'For a cost that comes around again. LedgerHawk works out how much to set aside each month.' : null,
       onDelete: isNew ? null : _delete,
       error: _error,
       primary: isNew ? (fund ? 'Add sinking fund' : 'Add goal') : 'Save',

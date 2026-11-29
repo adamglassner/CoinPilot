@@ -2,7 +2,7 @@ using WillowWallet.Sync;
 
 namespace WillowWallet.Server;
 
-/// <summary>The API the WillowWallet apps use: /api/v1/… (see server/PROTOCOL.md).</summary>
+/// <summary>The API the LedgerHawk apps use: /api/v1/… (see server/PROTOCOL.md).</summary>
 public static class ClientApi
 {
     public static void Map(WebApplication app)

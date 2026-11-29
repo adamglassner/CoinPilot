@@ -10,12 +10,12 @@ public sealed class SyncMergeDialog : DialogShell
     public bool UseServerOnly => _server.IsChecked == true;
 
     public SyncMergeDialog(int localRecords)
-        : base("This PC and the server both have data", $"There are {localRecords:N0} records on this PC, and your account on the server already has data from another device. How should WillowWallet put them together?",
+        : base("This PC and the server both have data", $"There are {localRecords:N0} records on this PC, and your account on the server already has data from another device. How should LedgerHawk put them together?",
                allowDelete: false, saveText: "Continue", width: 560)
     {
         HeaderGlyph = "";
         _combine = Option("Combine them (recommended)", "Everything from this PC and the server ends up on both. When the same item was changed in both places, the newest change wins. If both have the same sample or test data, you may see it twice.", true);
-        _server = Option("Use only the server's data", "This PC's records are replaced with what's on the server. Use this when this PC's data is old or was only for trying WillowWallet out.", false);
+        _server = Option("Use only the server's data", "This PC's records are replaced with what's on the server. Use this when this PC's data is old or was only for trying LedgerHawk out.", false);
         Body.Children.Add(_combine);
         Body.Children.Add(_server);
     }

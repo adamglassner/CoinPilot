@@ -1,6 +1,6 @@
 name: Server
 
-# WillowWallet Server (server/): tests, standalone builds (Windows, Linux, Raspberry Pi), Docker image, Windows installer,
+# LedgerHawk Server (server/): tests, standalone builds (Windows, Linux, Raspberry Pi), Docker image, Windows installer,
 # web panel screenshots. Push to main with a new <Version> in WillowWallet.Server.csproj → release server-v<version>
 # (never marked "latest", so the launcher keeps installing the Windows app) and ghcr.io/adamglassner/willowwallet-server.
 on:
@@ -40,7 +40,7 @@ jobs:
           release=false
           if [ "$GITHUB_REF" = "refs/heads/main" ] && [ "$GITHUB_EVENT_NAME" = "push" ] && ! git rev-parse -q --verify "refs/tags/server-v$v" >/dev/null; then release=true; fi
           echo "release=$release" >> "$GITHUB_OUTPUT"
-          echo "WillowWallet Server $v (release: $release)"
+          echo "LedgerHawk Server $v (release: $release)"
 
       - name: Tests
         run: dotnet test server/WillowWallet.Server.Tests -c Release --logger "console;verbosity=normal"
@@ -58,9 +58,9 @@ jobs:
           cp server/standalone/linux/* dist-server/linux-x64/
           cp server/standalone/linux/* dist-server/linux-arm64/
           cp server/standalone/windows/* dist-server/win-x64/
-          (cd dist-server/linux-x64 && tar czf ../WillowWalletServer-$v-linux-x64.tar.gz *)
-          (cd dist-server/linux-arm64 && tar czf ../WillowWalletServer-$v-linux-arm64.tar.gz *)
-          (cd dist-server/win-x64 && zip -qr ../WillowWalletServer-$v-win-x64.zip *)
+          (cd dist-server/linux-x64 && tar czf ../LedgerHawkServer-$v-linux-x64.tar.gz *)
+          (cd dist-server/linux-arm64 && tar czf ../LedgerHawkServer-$v-linux-arm64.tar.gz *)
+          (cd dist-server/win-x64 && zip -qr ../LedgerHawkServer-$v-win-x64.zip *)
           ls -la dist-server
 
       - name: Run the Linux build, seed demo data, screenshot the web panel
@@ -69,7 +69,7 @@ jobs:
           ./dist-server/linux-x64/WillowWalletServer > $RUNNER_TEMP/server.log 2>&1 &
           for i in $(seq 1 30); do curl -sf http://localhost:8484/api/v1/info && break; sleep 1; done
           echo
-          curl -sf http://localhost:8484/ | grep -q "WillowWallet Server"
+          curl -sf http://localhost:8484/ | grep -q "LedgerHawk Server"
           dotnet run --project server/tools/WillowWallet.Seed -c Release -- http://localhost:8484 admin screenshot-password
           mkdir -p server-screenshots
           cd server/tools
@@ -139,7 +139,7 @@ jobs:
           path: dist-server
       - name: Install as a systemd service, uninstall keeping data, reinstall, uninstall deleting data
         run: |
-          mkdir pkg && tar xzf dist-server/WillowWalletServer-*-linux-x64.tar.gz -C pkg
+          mkdir pkg && tar xzf dist-server/LedgerHawkServer-*-linux-x64.tar.gz -C pkg
           cd pkg
           wait_up() { for i in $(seq 1 40); do curl -sf http://localhost:8484/api/v1/info && return 0; sleep 1; done; sudo journalctl -u willowwallet-server --no-pager | tail -30; return 1; }
           sudo ./install.sh
@@ -176,25 +176,25 @@ jobs:
       - name: Install it, check the service answers, uninstall
         shell: pwsh
         run: |
-          $setup = Get-ChildItem dist-server\WillowWalletServer-*-Setup.exe | Select-Object -First 1
+          $setup = Get-ChildItem dist-server\LedgerHawkServer-*-Setup.exe | Select-Object -First 1
           Start-Process $setup.FullName -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', '/TASKS=firewall' -Wait
           Get-Service WillowWalletServer | Format-List Name, Status, StartType
           $ok = $false
           for ($i = 0; $i -lt 40; $i++) { try { Invoke-RestMethod http://localhost:8484/api/v1/info; $ok = $true; break } catch { Start-Sleep 1 } }
           if (-not $ok) { throw "The service didn't answer on port 8484" }
           if (-not (Test-Path 'C:\ProgramData\WillowWallet Server\willowwallet.db')) { throw "No database in ProgramData" }
-          if (-not (Test-Path "$env:ProgramData\Microsoft\Windows\Start Menu\Programs\WillowWallet Server\Uninstall WillowWallet Server.lnk")) { throw "No Uninstall shortcut in the Start Menu" }
+          if (-not (Test-Path "$env:ProgramData\Microsoft\Windows\Start Menu\Programs\LedgerHawk Server\Uninstall LedgerHawk Server.lnk")) { throw "No Uninstall shortcut in the Start Menu" }
           $data = 'C:\ProgramData\WillowWallet Server'
           # Uninstall keeping the data (the default)
-          Start-Process "${env:ProgramFiles}\WillowWallet Server\unins000.exe" -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES' -Wait
+          Start-Process "${env:ProgramFiles}\LedgerHawk Server\unins000.exe" -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES' -Wait
           Start-Sleep 5
           if (Get-Service WillowWalletServer -ErrorAction SilentlyContinue) { throw "Service still installed after uninstall" }
-          if (Test-Path "${env:ProgramFiles}\WillowWallet Server\WillowWalletServer.exe") { throw "Program left behind" }
+          if (Test-Path "${env:ProgramFiles}\LedgerHawk Server\WillowWalletServer.exe") { throw "Program left behind" }
           if (-not (Test-Path "$data\willowwallet.db")) { throw "Uninstall deleted the data without being asked" }
           # Reinstall picks the data up again, then uninstall deleting the data (as the launcher does)
           Start-Process $setup.FullName -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART' -Wait
           for ($i = 0; $i -lt 40; $i++) { try { Invoke-RestMethod http://localhost:8484/api/v1/info | Out-Null; break } catch { Start-Sleep 1 } }
-          Start-Process "${env:ProgramFiles}\WillowWallet Server\unins000.exe" -ArgumentList '/SILENT', '/SUPPRESSMSGBOXES', '/DELETEDATA=1' -Wait
+          Start-Process "${env:ProgramFiles}\LedgerHawk Server\unins000.exe" -ArgumentList '/SILENT', '/SUPPRESSMSGBOXES', '/DELETEDATA=1' -Wait
           Start-Sleep 5
           if (Get-Service WillowWalletServer -ErrorAction SilentlyContinue) { throw "Service still installed after the second uninstall" }
           if (Test-Path $data) { throw "/DELETEDATA=1 left the data folder" }
@@ -202,7 +202,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: server-installer
-          path: dist-server/WillowWalletServer-*-Setup.exe
+          path: dist-server/LedgerHawkServer-*-Setup.exe
 
   release:
     needs: [build, docker, windows-installer, linux-install]
@@ -222,4 +222,4 @@ jobs:
           find dl -maxdepth 2 -type f \( -name "*.exe" -o -name "*.zip" -o -name "*.tar.gz" \) | grep -v "/win-x64/" > files.txt
           cat files.txt
           gh release create "server-v$v" $(cat files.txt) --target "$GITHUB_SHA" --latest=false \
-            --title "WillowWallet Server $v" --notes-file server/RELEASE_NOTES.md
+            --title "LedgerHawk Server $v" --notes-file server/RELEASE_NOTES.md

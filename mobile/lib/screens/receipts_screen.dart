@@ -71,7 +71,7 @@ class _ReceiptsScreenState extends State<ReceiptsScreen> {
 
     return SubPage(
       title: 'Receipts',
-      subtitle: 'Every receipt you\'ve kept, by year. Scan one and WillowWallet reads the store, total and date for you.',
+      subtitle: 'Every receipt you\'ve kept, by year. Scan one and LedgerHawk reads the store, total and date for you.',
       fab: () => _scan(context),
       fabLabel: 'Scan a receipt',
       fabIcon: Icons.document_scanner_outlined,

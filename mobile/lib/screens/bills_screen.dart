@@ -49,7 +49,7 @@ class _BillsScreenState extends State<BillsScreen> {
           EmptyState(
             icon: Icons.event_note_outlined,
             title: 'No bills yet',
-            text: 'Add the bills you pay regularly. WillowWallet shows what\'s due, and paying one adds it to Transactions.',
+            text: 'Add the bills you pay regularly. LedgerHawk shows what\'s due, and paying one adds it to Transactions.',
             actions: [
               SizedBox(width: double.infinity, child: FilledButton.icon(onPressed: () => showBillSheet(context), icon: const Icon(Icons.add_rounded), label: const Text('Add a bill'))),
             ],

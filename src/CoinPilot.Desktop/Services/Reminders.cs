@@ -9,15 +9,15 @@ namespace CoinPilot.Services;
 /// <summary>
 /// Bill reminders and the notification-area (tray) icon.
 ///
-/// While WillowWallet is open it checks every 30 minutes for bills due within the reminder window (Settings) and shows
-/// a notification once per bill per day. With "Run in the background" on, WillowWallet starts when you sign in to
+/// While LedgerHawk is open it checks every 30 minutes for bills due within the reminder window (Settings) and shows
+/// a notification once per bill per day. With "Run in the background" on, LedgerHawk starts when you sign in to
 /// Windows, sits in the notification area, and closing the window keeps it running there.
 /// </summary>
 public static class Reminders
 {
     private const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
-    private const string RunValue = "WillowWallet";
-    private const string OldRunValue = "CoinPilot"; // the app's name before 1.0.2
+    private const string RunValue = "LedgerHawk";
+    private static readonly string[] OldRunValues = { "CoinPilot", "WillowWallet" }; // the app's earlier names
 
     private static Forms.NotifyIcon? _tray;
     private static DispatcherTimer? _timer;
@@ -49,7 +49,7 @@ public static class Reminders
     }
 
     /// <summary>
-    /// Keeps the "start with Windows" entry pointing at this copy: drops the old CoinPilot entry and, when running in
+    /// Keeps the "start with Windows" entry pointing at this copy: drops the entries from its earlier names (CoinPilot, WillowWallet) and, when running in
     /// the background is on, rewrites ours (the program may have been renamed or moved by an update).
     /// </summary>
     private static void RefreshStartup()
@@ -58,7 +58,7 @@ public static class Reminders
         {
             using var key = Registry.CurrentUser.OpenSubKey(RunKey, writable: true);
             if (key == null) return;
-            key.DeleteValue(OldRunValue, throwOnMissingValue: false);
+            foreach (var old in OldRunValues) key.DeleteValue(old, throwOnMissingValue: false);
             if (BackgroundEnabled) key.SetValue(RunValue, $"\"{Environment.ProcessPath}\" --background");
         }
         catch (Exception) { /* not important enough to stop startup */ }
@@ -96,12 +96,12 @@ public static class Reminders
             icon = new System.Drawing.Icon(stream, 32, 32);
 
         var menu = new Forms.ContextMenuStrip();
-        menu.Items.Add("Open WillowWallet", null, (_, _) => ShowWindow());
+        menu.Items.Add("Open LedgerHawk", null, (_, _) => ShowWindow());
         menu.Items.Add("Add transaction", null, (_, _) => { ShowWindow(); MainWindow.Instance?.QuickAdd(); });
         menu.Items.Add(new Forms.ToolStripSeparator());
         menu.Items.Add("Exit", null, (_, _) => ExitApp());
 
-        _tray = new Forms.NotifyIcon { Icon = icon, Text = "WillowWallet", Visible = true, ContextMenuStrip = menu };
+        _tray = new Forms.NotifyIcon { Icon = icon, Text = "LedgerHawk", Visible = true, ContextMenuStrip = menu };
         _tray.DoubleClick += (_, _) => ShowWindow();
         _tray.BalloonTipClicked += (_, _) => { ShowWindow(); MainWindow.Instance?.GoTo("bills"); };
     }
@@ -145,7 +145,7 @@ public static class Reminders
         var asking = Paydays.Asking(today).Where(s => !App.Settings.RemindersShown.Contains($"income:{s.Id}:{today:yyyy-MM-dd}")).ToList();
         if (_tray == null || (added.Count == 0 && asking.Count == 0)) return;
         string title = asking.Count > 0 ? (asking.Count == 1 ? $"Payday: {asking[0].Name}" : $"{asking.Count} paydays") : "Payday";
-        string body = asking.Count > 0 ? "Open WillowWallet to enter how much came in." : $"Added {string.Join(", ", added.Select(t => $"{Money.Format(t.Amount)} from {t.Payee}"))}.";
+        string body = asking.Count > 0 ? "Open LedgerHawk to enter how much came in." : $"Added {string.Join(", ", added.Select(t => $"{Money.Format(t.Amount)} from {t.Payee}"))}.";
         _tray.ShowBalloonTip(8000, title, body, Forms.ToolTipIcon.Info);
         App.Settings.RemindersShown.AddRange(asking.Select(s => $"income:{s.Id}:{today:yyyy-MM-dd}"));
         App.Settings.Save();

@@ -42,7 +42,7 @@ class SettingsScreen extends StatelessWidget {
 
     return SubPage(
       title: 'Settings',
-      subtitle: 'Make WillowWallet yours.',
+      subtitle: 'Make LedgerHawk yours.',
       children: [
         const _Heading('Appearance'),
         PillToggle(
@@ -110,11 +110,11 @@ class SettingsScreen extends StatelessWidget {
                 title: 'Bill reminders',
                 subtitle: hostOs == HostOs.android
                     ? 'A notification before bills are due (not for autopay), and on paydays that need an amount.'
-                    : 'A notification while WillowWallet is open, like on Windows. Turn on "Start when I sign in" to get them all day.',
+                    : 'A notification while LedgerHawk is open, like on Windows. Turn on "Start when I sign in" to get them all day.',
                 value: store.prefs.remindersOn,
                 onChanged: (v) async {
                   if (v && !await Reminders.requestPermission() && context.mounted) {
-                    toast(context, 'Notifications are off for WillowWallet. Turn them on in your ${hostOs == HostOs.android ? 'phone\'s' : 'system'} settings.');
+                    toast(context, 'Notifications are off for LedgerHawk. Turn them on in your ${hostOs == HostOs.android ? 'phone\'s' : 'system'} settings.');
                   }
                   store.updatePrefs((x) => x.remindersOn = v);
                 },
@@ -135,7 +135,7 @@ class SettingsScreen extends StatelessWidget {
                   value: s.dailyNudge,
                   onChanged: (v) async {
                     if (v && !await Reminders.requestPermission() && context.mounted) {
-                      toast(context, 'Notifications are off for WillowWallet. Turn them on in your phone\'s settings.');
+                      toast(context, 'Notifications are off for LedgerHawk. Turn them on in your phone\'s settings.');
                     }
                     store.updateSettings((x) => x.dailyNudge = v);
                     Reminders.refresh(store);
@@ -170,7 +170,7 @@ class SettingsScreen extends StatelessWidget {
                 const SizedBox(height: 6),
                 SwitchRow(
                   title: 'Start when I sign in',
-                  subtitle: 'WillowWallet opens when you sign in to your ${hostOs == HostOs.macos ? 'Mac' : 'computer'}, so reminders arrive on time.',
+                  subtitle: 'LedgerHawk opens when you sign in to your ${hostOs == HostOs.macos ? 'Mac' : 'computer'}, so reminders arrive on time.',
                   value: s.startAtLogin,
                   onChanged: (v) async {
                     final problem = await StartAtLogin.set(v);
@@ -194,8 +194,8 @@ class SettingsScreen extends StatelessWidget {
                 icon: s.isLocked ? Icons.lock_rounded : Icons.lock_open_rounded,
                 title: s.isLocked ? 'Locked with a ${s.lockKind == 'PIN' ? 'PIN' : 'password'}' : 'Add a PIN or password',
                 subtitle: s.isLocked
-                    ? 'Asked when WillowWallet opens${s.autoLockMinutes == 0 ? '' : ' and after ${s.autoLockMinutes} minute${s.autoLockMinutes == 1 ? '' : 's'} away'}'
-                    : 'Keep WillowWallet private on this $deviceWord',
+                    ? 'Asked when LedgerHawk opens${s.autoLockMinutes == 0 ? '' : ' and after ${s.autoLockMinutes} minute${s.autoLockMinutes == 1 ? '' : 's'} away'}'
+                    : 'Keep LedgerHawk private on this $deviceWord',
                 onTap: () => showSheet<void>(context, _LockSheet(lock)),
               ),
             ],
@@ -211,21 +211,21 @@ class SettingsScreen extends StatelessWidget {
                 title: sync.isSetUp ? 'Sync · ${sync.statusText}' : 'Sync with your PC',
                 subtitle: sync.isSetUp
                     ? '${sync.username} on ${sync.serverName}. Everything is kept on this $deviceWord too.'
-                    : 'Saved on this $deviceWord. Connect to a WillowWallet Server to sync with WillowWallet for Windows.',
+                    : 'Saved on this $deviceWord. Connect to a LedgerHawk Server to sync with LedgerHawk for Windows.',
                 onTap: () => SyncScreen.open(context),
               ),
               const Divider(indent: 64),
               _Tile(
                 icon: Icons.backup_outlined,
                 title: 'Back up',
-                subtitle: 'Save everything to a .zip file. It restores here or in WillowWallet for Windows.',
+                subtitle: 'Save everything to a .zip file. It restores here or in LedgerHawk for Windows.',
                 onTap: () => backUp(context),
               ),
               const Divider(indent: 64),
               _Tile(
                 icon: Icons.settings_backup_restore_rounded,
                 title: 'Restore a backup',
-                subtitle: 'From this $deviceWord or from WillowWallet for Windows (Settings → Back up on the PC)',
+                subtitle: 'From this $deviceWord or from LedgerHawk for Windows (Settings → Back up on the PC)',
                 onTap: () => restoreBackup(context),
               ),
               const Divider(indent: 64),
@@ -273,7 +273,7 @@ class SettingsScreen extends StatelessWidget {
         const _Heading('Updates'),
         Panel(
           padding: EdgeInsets.zero,
-          child: _Tile(icon: Icons.new_releases_outlined, title: 'What\'s new', subtitle: 'Changes in each version of WillowWallet for $hostName', onTap: () => showWhatsNew(context)),
+          child: _Tile(icon: Icons.new_releases_outlined, title: 'What\'s new', subtitle: 'Changes in each version of LedgerHawk for $hostName', onTap: () => showWhatsNew(context)),
         ),
         const SizedBox(height: 10),
         const UpdatePanel(),
@@ -282,7 +282,7 @@ class SettingsScreen extends StatelessWidget {
           children: [
             const CoinLogo(size: 44),
             const SizedBox(height: 8),
-            Text('WillowWallet for $hostName', style: display(17, p.text)),
+            Text('LedgerHawk for $hostName', style: display(17, p.text)),
             const SizedBox(height: 2),
             Text('Version $appVersion · Bytehawk Studio', style: TextStyle(fontSize: 13, color: p.muted)),
           ],
@@ -386,7 +386,7 @@ class SettingsScreen extends StatelessWidget {
     ];
     final now = DateTime.now();
     try {
-      final saved = await Platform2.saveFile('WillowWallet transactions ${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}.csv',
+      final saved = await Platform2.saveFile('LedgerHawk transactions ${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}.csv',
           Uint8List.fromList(utf8.encode(rows.join('\n'))));
       if (saved && context.mounted) toast(context, 'Exported ${store.transactions.length} transactions.');
     } catch (e) {
@@ -401,7 +401,7 @@ Future<void> backUp(BuildContext context) async {
   try {
     final zip = await Backup.create(store);
     final saved = await Platform2.saveFile(Backup.suggestedName(DateTime.now()), zip);
-    if (saved && context.mounted) toast(context, 'Backup saved. Restore it here or in WillowWallet for Windows.');
+    if (saved && context.mounted) toast(context, 'Backup saved. Restore it here or in LedgerHawk for Windows.');
   } catch (e) {
     if (context.mounted) toast(context, 'Couldn\'t save the backup: $e');
   }
@@ -452,7 +452,7 @@ Future<String?> _askSecret(BuildContext context, BackupLocked e) {
         children: [
           Text(e.wrong
               ? 'That didn\'t open it. Check the ${e.kind == 'PIN' ? 'PIN' : 'password'} and try again (or use the recovery key).'
-              : 'It was made with a ${e.kind == 'PIN' ? 'PIN' : 'password'} on WillowWallet for Windows. Enter it (or the recovery key) to open it.'),
+              : 'It was made with a ${e.kind == 'PIN' ? 'PIN' : 'password'} on LedgerHawk for Windows. Enter it (or the recovery key) to open it.'),
           const SizedBox(height: 14),
           TextField(controller: c, obscureText: true, autofocus: true, keyboardType: e.kind == 'PIN' ? TextInputType.number : TextInputType.visiblePassword, decoration: const InputDecoration(hintText: 'PIN, password or recovery key')),
         ],
@@ -486,7 +486,7 @@ class UpdatePanel extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(u != null ? 'Version ${u.version} is available' : 'WillowWallet $appVersion', style: const TextStyle(fontSize: 15.5, fontWeight: FontWeight.w700)),
+                    Text(u != null ? 'Version ${u.version} is available' : 'LedgerHawk $appVersion', style: const TextStyle(fontSize: 15.5, fontWeight: FontWeight.w700)),
                     Text(
                       updater.checking
                           ? 'Checking GitHub…'
@@ -495,7 +495,7 @@ class UpdatePanel extends StatelessWidget {
                                   ? 'You have $appVersion.'
                                   : updater.lastChecked != null
                                       ? 'Up to date. Checked ${dayLabel(updater.lastChecked!).toLowerCase()}.'
-                                      : 'Updates come from GitHub. WillowWallet checks once a day.'),
+                                      : 'Updates come from GitHub. LedgerHawk checks once a day.'),
                       style: TextStyle(fontSize: 13, color: updater.problem != null ? p.danger : p.muted),
                     ),
                   ],
@@ -575,7 +575,7 @@ class _LockSheetState extends State<_LockSheet> {
     await widget.lock.turnOn(_a.text, _kind);
     if (!mounted) return;
     Navigator.pop(context);
-    toast(context, 'WillowWallet now asks for your ${_kind == 'PIN' ? 'PIN' : 'password'}.');
+    toast(context, 'LedgerHawk now asks for your ${_kind == 'PIN' ? 'PIN' : 'password'}.');
   }
 
   Future<void> _turnOff() async {
@@ -598,7 +598,7 @@ class _LockSheetState extends State<_LockSheet> {
     if (s.isLocked) {
       return SheetFrame(
         title: 'App lock',
-        subtitle: 'WillowWallet asks for your ${s.lockKind == 'PIN' ? 'PIN' : 'password'} when it opens.',
+        subtitle: 'LedgerHawk asks for your ${s.lockKind == 'PIN' ? 'PIN' : 'password'} when it opens.',
         error: _error,
         primary: _busy ? 'Checking…' : 'Turn off the lock',
         onPrimary: _busy ? null : _turnOff,
@@ -621,7 +621,7 @@ class _LockSheetState extends State<_LockSheet> {
                   subtitle: 'Your ${s.lockKind == 'PIN' ? 'PIN' : 'password'} still works too.',
                   value: s.biometricUnlock,
                   onChanged: (v) async {
-                    if (v && !await Biometrics.verify('Turn on ${kind == 'Touch ID' ? 'Touch ID' : kind.toLowerCase()} for WillowWallet')) return;
+                    if (v && !await Biometrics.verify('Turn on ${kind == 'Touch ID' ? 'Touch ID' : kind.toLowerCase()} for LedgerHawk')) return;
                     store.updateSettings((x) => x.biometricUnlock = v);
                   },
                 ),
@@ -634,7 +634,7 @@ class _LockSheetState extends State<_LockSheet> {
     }
     return SheetFrame(
       title: 'Add a PIN or password',
-      subtitle: 'Asked when WillowWallet opens and after time away. If you forget it, uninstalling removes it (and the data on this $deviceWord), so sync or back up.',
+      subtitle: 'Asked when LedgerHawk opens and after time away. If you forget it, uninstalling removes it (and the data on this $deviceWord), so sync or back up.',
       error: _error,
       primary: _busy ? 'Turning on…' : 'Turn on',
       onPrimary: _busy ? null : _turnOn,

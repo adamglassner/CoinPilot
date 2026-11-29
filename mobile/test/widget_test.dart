@@ -32,7 +32,7 @@ void main() {
     final store = Store.memory();
     await tester.pumpWidget(CoinPilotApp(store: store, showSetup: false));
     await tester.pumpAndSettle();
-    expect(find.text('Welcome to WillowWallet'), findsOneWidget);
+    expect(find.text('Welcome to LedgerHawk'), findsOneWidget);
 
     await tester.tap(find.byTooltip('Add transaction'));
     await tester.pumpAndSettle();
@@ -56,7 +56,7 @@ void main() {
     expect(store.transactions.single.cents, -1250);
     expect(store.transactions.single.category, 'Dining out');
     expect(find.text('Corner Cafe'), findsWidgets);
-    expect(find.text('Welcome to WillowWallet'), findsNothing);
+    expect(find.text('Welcome to LedgerHawk'), findsNothing);
     await settle(tester);
 
     // The next transaction for the same payee gets the category automatically
@@ -262,9 +262,9 @@ void main() {
     expect(tester.takeException(), isNull);
 
     // The app name at the top isn't cut off
-    final name = tester.renderObject<RenderParagraph>(find.text('WillowWallet'));
+    final name = tester.renderObject<RenderParagraph>(find.text('LedgerHawk'));
     expect(name.didExceedMaxLines, isFalse);
-    expect(tester.getRect(find.text('WillowWallet')).right, lessThan(360));
+    expect(tester.getRect(find.text('LedgerHawk')).right, lessThan(360));
 
     // More: tiles for pages not in the bar, and the Bottom bar setting
     await tester.tap(tab('More'));

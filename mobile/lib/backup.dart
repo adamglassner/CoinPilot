@@ -9,7 +9,7 @@ import 'package:cryptography/cryptography.dart';
 import 'records.dart';
 import 'store.dart';
 
-/// Backups in the same .zip format as WillowWallet for Windows (Settings → Back up): one JSON file per kind of record
+/// Backups in the same .zip format as LedgerHawk for Windows (Settings → Back up): one JSON file per kind of record
 /// (transactions.json, bills.json…), preferences.json and debt-plan.json, receipts/ and taxes/<year>/.
 /// A backup made on the PC restores here and a backup made here restores on the PC. A PC backup made with PIN or
 /// password protection on is encrypted; it opens here with the same PIN, password or recovery key.
@@ -28,7 +28,7 @@ class Backup {
   };
 
   static String suggestedName(DateTime now) =>
-      'WillowWallet backup ${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}.zip';
+      'LedgerHawk backup ${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}.zip';
 
   // ----- Making a backup -----
 
@@ -65,7 +65,7 @@ class Backup {
   // ----- Restoring -----
 
   /// Reads a backup. Throws [BackupLocked] when it's protected and [secret] is missing or wrong,
-  /// and [FormatException] when it isn't a WillowWallet backup.
+  /// and [FormatException] when it isn't a LedgerHawk backup.
   static Future<RestoredBackup> read(Uint8List zip, {String? secret}) async {
     late Archive archive;
     try {
@@ -81,7 +81,7 @@ class Backup {
       files[name] = f.content as List<int>;
     }
     const known = ['transactions.json', 'budgets.json', 'accounts.json', 'debts.json', 'bills.json', 'goals.json', 'categories.json', 'preferences.json', 'tax-documents.json'];
-    if (!files.keys.any((k) => known.contains(k.toLowerCase()))) throw const FormatException('That file isn\'t a WillowWallet backup.');
+    if (!files.keys.any((k) => known.contains(k.toLowerCase()))) throw const FormatException('That file isn\'t a LedgerHawk backup.');
 
     // Protected on the PC: unlock the data key with the PIN, password or recovery key.
     List<int>? key;

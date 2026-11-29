@@ -9,7 +9,7 @@ using CoinPilot.Views;
 namespace CoinPilot.Services;
 
 /// <summary>
-/// Headless checks run by CI: <c>WillowWallet.exe --self-test result.txt</c>.
+/// Headless checks run by CI: <c>LedgerHawk.exe --self-test result.txt</c>.
 /// Uses a throwaway data folder, opens every page in both themes (empty and with data), exercises the
 /// add/edit dialogs, the budget math and saving to disk. Exit code = number of failures.
 /// </summary>
@@ -359,7 +359,7 @@ public static class SelfTest
             && DataStore.TaxDocuments.Items.Count == 1 && File.Exists(FileVault.ReceiptPath(receipt)));
         try { File.Delete(zip); File.Delete(tempFile); Directory.Delete(kept, recursive: true); } catch { /* ignore */ }
 
-        // A backup made on the phone (WillowWallet for Android writes the same files, with UTC timestamps and an Id in the settings)
+        // A backup made on the phone (LedgerHawk for Android writes the same files, with UTC timestamps and an Id in the settings)
         string phoneZip = Path.Combine(Path.GetTempPath(), $"ww-phone-backup-{Guid.NewGuid():N}.zip");
         using (var z = System.IO.Compression.ZipFile.Open(phoneZip, System.IO.Compression.ZipArchiveMode.Create))
         {
@@ -401,7 +401,7 @@ public static class SelfTest
     // PIN / password protection
     // ======================================================================
 
-    // ----- Sync with a real WillowWallet Server (CI starts one and sets WW_TEST_SERVER) -----
+    // ----- Sync with a real LedgerHawk Server (CI starts one and sets WW_TEST_SERVER) -----
 
     private static async Task Sync(MainWindow window)
     {
@@ -609,7 +609,7 @@ public static class SelfTest
         return null;
     }
 
-    /// <summary>Get started from a blank WillowWallet: typed in like a person would, then Delete all data.</summary>
+    /// <summary>Get started from a blank LedgerHawk: typed in like a person would, then Delete all data.</summary>
     private static async Task GetStartedFlow(MainWindow window)
     {
         Check("Starts with no data", DataStore.IsEmpty);
@@ -669,7 +669,7 @@ public static class SelfTest
         await Step("Skip setup", () => window.CloseGetStarted());
 
         await Step("Delete all data (this PC)", () => DataStore.EraseAll(syncDeletes: false));
-        Check("Delete all data empties WillowWallet", DataStore.IsEmpty && DataStore.Bills.Count == 0 && DataStore.Debts.Count == 0 && !DataStore.Prefs.SetupDone);
+        Check("Delete all data empties LedgerHawk", DataStore.IsEmpty && DataStore.Bills.Count == 0 && DataStore.Debts.Count == 0 && !DataStore.Prefs.SetupDone);
         Check("Categories are back to the defaults", Categories.Spending.Contains("Groceries"));
         await AllPages(window, "after deleting all data");
     }
@@ -956,7 +956,7 @@ public static class SelfTest
 
     public static async Task<int> RunAsync(MainWindow window)
     {
-        Report.AppendLine($"WillowWallet {App.VersionText} self-test {DateTime.Now:u}");
+        Report.AppendLine($"LedgerHawk {App.VersionText} self-test {DateTime.Now:u}");
         Report.AppendLine($"Data folder: {DataStore.Folder}");
         Check("Self-test uses a temp data folder", DataStore.Folder == TempDataFolder, DataStore.Folder);
 

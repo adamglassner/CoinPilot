@@ -5,7 +5,7 @@ import 'package:coinpilot/records.dart';
 import 'package:coinpilot/store.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-/// The alerts example WillowWallet for Windows checks too (Services/SelfTest.cs, "Alerts:" checks). Today is Nov 20, 2026.
+/// The alerts example LedgerHawk for Windows checks too (Services/SelfTest.cs, "Alerts:" checks). Today is Nov 20, 2026.
 Store example() {
   final s = Store.memory();
   s.put(Account.create(name: 'Checking', startingCents: 500000, balanceDate: DateTime(2026, 8, 1)));

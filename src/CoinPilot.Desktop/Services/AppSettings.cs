@@ -10,14 +10,14 @@ public static class AppTheme
     public const string Dark = "Dark";
 }
 
-/// <summary>Per-user preferences saved to %AppData%\WillowWallet\settings.json.</summary>
+/// <summary>Per-user preferences saved to %AppData%\LedgerHawk\settings.json.</summary>
 public sealed class AppSettings
 {
     public string Theme { get; set; } = AppTheme.System;
     /// <summary>Color theme name (see ThemePalettes): Pine, Ocean, Lagoon, Indigo, Plum, Rose, Ember, Graphite.</summary>
     public string ColorTheme { get; set; } = "Pine";
 
-    /// <summary>Keep WillowWallet in the notification area for bill reminders, and start it when you sign in to Windows.</summary>
+    /// <summary>Keep LedgerHawk in the notification area for bill reminders, and start it when you sign in to Windows.</summary>
     public bool RunInBackground { get; set; }
 
     // Window position and size, restored on the next start.

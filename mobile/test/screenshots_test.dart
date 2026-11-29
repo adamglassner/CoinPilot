@@ -298,7 +298,7 @@ void main() {
           await t.pumpAndSettle();
         }));
     testWidgets('update $mode', (t) => shot(t, id(33, 'update-available'), mode: mode, tab: 3,
-        update: UpdateInfo('0.3.1', 'https://example.com/a.apk', 'WillowWallet-Android-0.3.1.apk', 31457280, '', 'https://github.com')));
+        update: UpdateInfo('0.3.1', 'https://example.com/a.apk', 'LedgerHawk-Android-0.3.1.apk', 31457280, '', 'https://github.com')));
   }
 
   // The Mac and Linux app (3xx): the sidebar layout, at 1440 × 900
@@ -394,7 +394,7 @@ void main() {
   }
 }
 
-/// Answers like a WillowWallet Server would, for screenshots.
+/// Answers like a LedgerHawk Server would, for screenshots.
 http.Client _pretendServer() => MockClient((request) async {
       final now = DateTime.now().toUtc();
       final body = switch (request.url.path) {

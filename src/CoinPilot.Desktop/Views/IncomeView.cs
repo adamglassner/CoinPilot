@@ -21,7 +21,7 @@ public sealed class IncomeView : DataPage
         var asking = Paydays.Asking(today);
 
         Add(PageKit.Header("", "Income", "Paychecks and other money coming in."));
-        Add(PageKit.ActionBar("Same amount every time? It's added on payday. Changes each time? WillowWallet asks how much on payday.",
+        Add(PageKit.ActionBar("Same amount every time? It's added on payday. Changes each time? LedgerHawk asks how much on payday.",
             PageKit.Ghost("", "Add one-time income", (_, _) => TransactionDialog.AddIncome()),
             PageKit.Primary("", "Add income", (_, _) => IncomeDialog.Edit(null))));
 
@@ -48,7 +48,7 @@ public sealed class IncomeView : DataPage
         if (sources.Count == 0)
         {
             Add(PageKit.Card(Ui.EmptyState("", "No regular income yet",
-                "Add your paycheck and any other money that comes in regularly: a side job, benefits, child support. If it's the same every time, WillowWallet adds it on payday; if it changes, it asks you how much.",
+                "Add your paycheck and any other money that comes in regularly: a side job, benefits, child support. If it's the same every time, LedgerHawk adds it on payday; if it changes, it asks you how much.",
                 "Add income", (_, _) => IncomeDialog.Edit(null))));
         }
         else

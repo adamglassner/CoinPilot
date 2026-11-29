@@ -4,7 +4,7 @@ namespace CoinPilot.Data;
 
 // Insights: spending alerts, the paycheck planner and this year compared with last.
 //
-// WillowWallet for Android, Mac and Linux does the same (mobile/lib/insights.dart); the self-test checks the same
+// LedgerHawk for Android, Mac and Linux does the same (mobile/lib/insights.dart); the self-test checks the same
 // examples as its tests (mobile/test/insights_test.dart).
 
 /// <summary>Something worth knowing now. Kind: over, budget, bill-price, unusual or dip.</summary>

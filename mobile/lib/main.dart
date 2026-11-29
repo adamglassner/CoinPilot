@@ -7,6 +7,7 @@ import 'dates.dart';
 import 'desktop_shell.dart';
 import 'form.dart';
 import 'reminders.dart';
+import 'startup.dart';
 import 'screens/whats_new.dart';
 import 'finance.dart';
 import 'kit.dart';
@@ -38,6 +39,7 @@ Future<void> main() async {
   final sync = SyncEngine(store, appVersion: appVersion)..start();
   await Reminders.init();
   Reminders.start(store);
+  if (isDesktop) StartAtLogin.refresh();
   HomeScreenWidget.start(store);
   runApp(CoinPilotApp(store: store, sync: sync, startupTasks: true));
 }
@@ -50,7 +52,7 @@ class CoinPilotApp extends StatefulWidget {
       {super.key, required this.store, this.sync, this.updater, this.initialTab = 0, this.initialPage = 'dashboard', this.startupTasks = false, this.showSetup = true});
   final Store store;
 
-  /// Syncing with a WillowWallet Server (tests and screenshots get one that never syncs on its own).
+  /// Syncing with a LedgerHawk Server (tests and screenshots get one that never syncs on its own).
   final SyncEngine? sync;
 
   /// Updates from GitHub (tests and screenshots pass one that never goes online).
@@ -114,7 +116,7 @@ class _CoinPilotAppState extends State<CoinPilotApp> with WidgetsBindingObserver
                 final s = store.settings;
                 return MaterialApp(
                   navigatorKey: appNavigator,
-                  title: 'WillowWallet',
+                  title: 'LedgerHawk',
                   debugShowCheckedModeBanner: false,
                   theme: buildTheme(Palette.build(s.colorTheme, false)),
                   darkTheme: buildTheme(Palette.build(s.colorTheme, true)),

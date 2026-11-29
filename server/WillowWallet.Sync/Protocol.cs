@@ -1,6 +1,6 @@
 namespace WillowWallet.Sync;
 
-// Messages of the WillowWallet sync API (JSON, camelCase). See server/PROTOCOL.md.
+// Messages of the LedgerHawk sync API (JSON, camelCase). See server/PROTOCOL.md.
 
 public sealed record ServerInfo(string Name, string Version, bool OpenSignup, bool Syncing, int ProtocolVersion);
 

@@ -7,7 +7,7 @@ import 'package:coinpilot/records.dart';
 import 'package:coinpilot/store.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-/// The forecast example WillowWallet for Windows checks too (Services/SelfTest.cs, "Forecast:" checks):
+/// The forecast example LedgerHawk for Windows checks too (Services/SelfTest.cs, "Forecast:" checks):
 /// today is Nov 10, 2026, with $900 in checking, a $1,500 paycheck every two weeks from Nov 14, $1,200 rent on the 20th,
 /// a $60 internet bill that's overdue, $300 left in a $400 Groceries budget, and a $360 car registration fund due Mar 10.
 Store example() {

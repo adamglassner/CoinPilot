@@ -6,7 +6,7 @@ import 'package:coinpilot/store.dart';
 import 'package:coinpilot/widget_sync.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-/// The receipt examples WillowWallet for Windows checks too (Services/SelfTest.cs, "Receipts:" checks).
+/// The receipt examples LedgerHawk for Windows checks too (Services/SelfTest.cs, "Receipts:" checks).
 const kroger = '''
 KROGER #412
 1234 Main St
@@ -79,6 +79,6 @@ void main() {
     s.updateSettings((x) => x
       ..lockKind = 'PIN'
       ..lockHash = 'x');
-    expect(HomeScreenWidget.content(s, today), ('WillowWallet', 'Locked', 'Open to see your numbers'));
+    expect(HomeScreenWidget.content(s, today), ('LedgerHawk', 'Locked', 'Open to see your numbers'));
   });
 }

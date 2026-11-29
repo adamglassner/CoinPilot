@@ -1,4 +1,12 @@
-# WillowWallet for Mac and Linux — changelog
+# LedgerHawk for Mac and Linux — changelog
+
+## 1.7.2 — 2026-11-29
+
+- **WillowWallet is now LedgerHawk**, to match the other Bytehawk Studio apps. It's the same app with all your data.
+- **Mac:** open the new download and drag LedgerHawk to Applications. Your data carries over; you can then delete the
+  old WillowWallet from Applications. If "Open when I sign in" is on, it now opens LedgerHawk.
+- **Linux:** the AppImage is now LedgerHawk-…-x86_64.AppImage and the program is `ledgerhawk`. Your data carries over.
+- The sync server is now **LedgerHawk Server**. Your existing WillowWallet Server keeps working; no need to change it.
 
 ## 1.7.1 — 2026-11-17
 

@@ -12,7 +12,7 @@ import 'store.dart';
 import 'theme.dart';
 import 'widgets.dart';
 
-/// The app lock: a PIN or password asked for when WillowWallet opens (and after time away).
+/// The app lock: a PIN or password asked for when LedgerHawk opens (and after time away).
 /// Only a salted PBKDF2 hash of it is kept.
 class AppLock extends ChangeNotifier {
   AppLock(this.store) {
@@ -74,7 +74,7 @@ class AppLock extends ChangeNotifier {
   /// Unlocks with a fingerprint, face or Touch ID (when turned on).
   Future<bool> unlockWithBiometrics() async {
     if (!store.settings.biometricUnlock) return false;
-    final ok = await Biometrics.verify('Unlock WillowWallet');
+    final ok = await Biometrics.verify('Unlock LedgerHawk');
     if (ok) {
       locked = false;
       notifyListeners();
@@ -181,7 +181,7 @@ class _LockScreenState extends State<LockScreen> {
               children: [
                 const CoinLogo(size: 64),
                 const SizedBox(height: 16),
-                Text('WillowWallet is locked', style: display(24, p.text)),
+                Text('LedgerHawk is locked', style: display(24, p.text)),
                 const SizedBox(height: 6),
                 Text(pin ? 'Enter your PIN' : 'Enter your password', style: TextStyle(fontSize: 15, color: p.muted)),
                 const SizedBox(height: 26),
@@ -272,7 +272,7 @@ class _LockScreenState extends State<LockScreen> {
                   ),
                 ],
                 const SizedBox(height: 18),
-                Text('Forgot it? Uninstalling WillowWallet removes the lock and the data on this $deviceWord. If you sync, your data is safe on your server.',
+                Text('Forgot it? Uninstalling LedgerHawk removes the lock and the data on this $deviceWord. If you sync, your data is safe on your server.',
                     textAlign: TextAlign.center, style: TextStyle(fontSize: 12.5, color: p.muted, height: 1.4)),
               ],
             ),

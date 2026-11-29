@@ -11,7 +11,7 @@ import 'platform.dart';
 import 'store.dart';
 import 'version.dart';
 
-/// A newer WillowWallet for Android on GitHub.
+/// A newer LedgerHawk for Android on GitHub.
 class UpdateInfo {
   UpdateInfo(this.version, this.apkUrl, this.apkName, this.size, this.notes, this.pageUrl);
   final String version, apkUrl, apkName, notes, pageUrl;
@@ -84,7 +84,7 @@ class Updater extends ChangeNotifier {
     final c = client ?? http.Client();
     try {
       final res = await c.get(Uri.parse('https://api.github.com/repos/$repo/releases?per_page=30'),
-          headers: {'Accept': 'application/vnd.github+json', 'User-Agent': 'WillowWallet-Android/$current'}).timeout(const Duration(seconds: 20));
+          headers: {'Accept': 'application/vnd.github+json', 'User-Agent': 'LedgerHawk-Android/$current'}).timeout(const Duration(seconds: 20));
       if (res.statusCode != 200) throw HttpException('GitHub said ${res.statusCode}');
       available = pick(jsonDecode(res.body) as List<dynamic>, current);
       lastChecked = DateTime.now();
@@ -136,7 +136,7 @@ class Updater extends ChangeNotifier {
       if (await dir.exists()) await dir.delete(recursive: true);
       await dir.create(recursive: true);
       final file = File('${dir.path}/${u.apkName}');
-      final res = await c.send(http.Request('GET', Uri.parse(u.apkUrl))..headers['User-Agent'] = 'WillowWallet-Android/$current');
+      final res = await c.send(http.Request('GET', Uri.parse(u.apkUrl))..headers['User-Agent'] = 'LedgerHawk-Android/$current');
       if (res.statusCode != 200) throw HttpException('download failed (${res.statusCode})');
       final total = res.contentLength ?? u.size;
       final sink = file.openWrite();
@@ -156,11 +156,11 @@ class Updater extends ChangeNotifier {
       if (hostOs == HostOs.macos) {
         final error = await Platform2.open(file.path);
         return error == null
-            ? 'Downloaded. In the window that opened, drag WillowWallet to Applications (replace the old one), then open it again.'
+            ? 'Downloaded. In the window that opened, drag LedgerHawk to Applications (replace the old one), then open it again.'
             : 'Downloaded to ${file.path}, but it didn\'t open ($error).';
       }
       final error = await Platform2.open(file.path);
-      if (error != null) return 'Downloaded, but Android didn\'t open the installer ($error). Allow WillowWallet to install apps when Android asks, then try again.';
+      if (error != null) return 'Downloaded, but Android didn\'t open the installer ($error). Allow LedgerHawk to install apps when Android asks, then try again.';
       return null;
     } catch (e) {
       progress = null;

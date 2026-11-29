@@ -1,4 +1,4 @@
-# Removes the WillowWallet Server Windows service set up by Install-Service.ps1.
+# Removes the LedgerHawk Server Windows service set up by Install-Service.ps1.
 # Your data in C:\ProgramData\WillowWallet Server is kept unless you add -DeleteData.
 # (If you used the Setup installer, uninstall from Settings > Apps or the Start Menu instead.)
 param([switch]$DeleteData)
@@ -11,12 +11,13 @@ if (-not ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdenti
 Stop-Service WillowWalletServer -Force
 Start-Sleep -Seconds 2
 sc.exe delete WillowWalletServer | Out-Null
-Remove-NetFirewallRule -DisplayName 'WillowWallet Server'
+Remove-NetFirewallRule -DisplayName 'LedgerHawk Server'
+Remove-NetFirewallRule -DisplayName 'WillowWallet Server' -ErrorAction SilentlyContinue
 Remove-Item (Join-Path $env:ProgramFiles 'WillowWallet Server') -Recurse -Force
 $data = Join-Path $env:ProgramData 'WillowWallet Server'
 if ($DeleteData) {
     Remove-Item $data -Recurse -Force
-    Write-Host "WillowWallet Server and its data were removed."
+    Write-Host "LedgerHawk Server and its data were removed."
 } else {
-    Write-Host "WillowWallet Server removed. Your data is still in $data (run with -DeleteData to remove it too)."
+    Write-Host "LedgerHawk Server removed. Your data is still in $data (run with -DeleteData to remove it too)."
 }

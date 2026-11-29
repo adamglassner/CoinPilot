@@ -303,7 +303,7 @@ public class AdminTests : IDisposable
 
         // The web panel itself is served
         var page = await anon.GetStringAsync("/");
-        Assert.Contains("WillowWallet Server", page);
+        Assert.Contains("LedgerHawk Server", page);
         Assert.Contains("ICONS", await anon.GetStringAsync("/icons.js"));
     }
 

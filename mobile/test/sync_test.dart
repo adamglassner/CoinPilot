@@ -10,7 +10,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 
 /// Sync tests. The crypto ones check this app against the same reference values as the server and the
-/// Windows app (server/test-vectors.json). The end-to-end ones run against a real WillowWallet Server
+/// Windows app (server/test-vectors.json). The end-to-end ones run against a real LedgerHawk Server
 /// when WW_TEST_SERVER and WW_TEST_ADMIN_PASSWORD are set (the Android workflow starts one).
 void main() {
   group('Sync crypto matches the server and Windows app', () {

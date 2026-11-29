@@ -1,4 +1,10 @@
-# WillowWallet for Android — changelog
+# LedgerHawk for Android — changelog
+
+## 1.7.2 — 2026-11-29
+
+- **WillowWallet is now LedgerHawk**, to match the other Bytehawk Studio apps. It's the same app with all your data,
+  and it updates over the old one as usual. The home screen icon and widget now say LedgerHawk.
+- The sync server is now **LedgerHawk Server**. Your existing WillowWallet Server keeps working; no need to change it.
 
 ## 1.7.1 — 2026-11-17
 

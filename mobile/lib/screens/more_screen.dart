@@ -71,7 +71,7 @@ class MoreScreen extends StatelessWidget {
         children: [
           ScreenHeader(
             title: 'More',
-            subtitle: 'Everything else WillowWallet does.',
+            subtitle: 'Everything else LedgerHawk does.',
             trailing: IconButton.filled(
               tooltip: 'Settings',
               onPressed: () => pushPage(context, const SettingsScreen()),
@@ -99,7 +99,7 @@ class MoreScreen extends StatelessWidget {
               RowTile(
                 leading: IconBox(syncLook(sync.status, p).$1, size: 40),
                 title: sync.isSetUp ? 'Sync & devices' : 'Sync with your PC',
-                subtitle: sync.isSetUp ? '${sync.statusText} · ${sync.serverName}' : 'Connect to your WillowWallet Server',
+                subtitle: sync.isSetUp ? '${sync.statusText} · ${sync.serverName}' : 'Connect to your LedgerHawk Server',
                 onTap: () => SyncScreen.open(context),
               ),
               RowTile(
@@ -177,7 +177,7 @@ class UpdateBanner extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('WillowWallet ${u.version} is available', style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
+                Text('LedgerHawk ${u.version} is available', style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
                 Text('Tap to download and install it.', style: TextStyle(fontSize: 13, color: p.muted)),
               ],
             ),

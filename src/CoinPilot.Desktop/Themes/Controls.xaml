@@ -4,8 +4,8 @@
 
     <BooleanToVisibilityConverter x:Key="BoolToVis" />
     <!-- Icons: Microsoft's Fluent UI System Icons (MIT), built into a small font by tools/make_icon_font.py -->
-    <FontFamily x:Key="IconFont">pack://application:,,,/Assets/Fonts/#WillowWallet Icons</FontFamily>
-    <FontFamily x:Key="IconFontFilled">pack://application:,,,/Assets/Fonts/#WillowWallet Icons Filled</FontFamily>
+    <FontFamily x:Key="IconFont">pack://application:,,,/Assets/Fonts/#LedgerHawk Icons</FontFamily>
+    <FontFamily x:Key="IconFontFilled">pack://application:,,,/Assets/Fonts/#LedgerHawk Icons Filled</FontFamily>
     <FontFamily x:Key="DisplayFont">Segoe UI Variable Display, Segoe UI</FontFamily>
 
     <!-- ===== Text ===== -->

@@ -17,7 +17,7 @@ Map<String, dynamic> _extra(Map<String, dynamic> j, Set<String> known) =>
     {for (final e in j.entries) if (!known.contains(e.key)) e.key: e.value};
 
 /// One purchase or paycheck. [cents] is negative for money out and positive for money in.
-/// Saved with the same field names as WillowWallet for Windows, so the two sync.
+/// Saved with the same field names as LedgerHawk for Windows, so the two sync.
 class Txn {
   Txn({
     String? id,
@@ -227,7 +227,7 @@ class AppSettings {
   /// The version What's new was last shown for (it opens once after each update).
   String lastSeenVersion = '';
 
-  /// Mac and Linux: start WillowWallet when you sign in (for bill reminders), like "Run in the background" on Windows.
+  /// Mac and Linux: start LedgerHawk when you sign in (for bill reminders), like "Run in the background" on Windows.
   bool startAtLogin = false;
 
   /// The phone's bottom bar: the three pages beside the + button (More is always last). Kept on this device only.
